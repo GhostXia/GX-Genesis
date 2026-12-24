@@ -94,14 +94,14 @@ A living theoretical system keeps two equally rigorous ledgers:
 
 ---
 
-## Phase 6: Cross-Problem Stress-Testing & Universalization
+## Phase 6: Spiral Siege & Cross-Problem Universalization
 
-**Objective**: Once single-problem tools and a multi-card master theorem exist, push them deliberately onto unfamiliar problems and let failures feed the theory (see [Chapter 6](06-grand-unification-and-stress-testing.md)).
+**Objective**: When a main target exceeds current tools, peel it layer by layer via the *"hit wall $\to$ solve linked problems to strengthen theory $\to$ re-attack"* spiral; once a multi-card master theorem forms, deploy it against unfamiliar problems to verify universality (see [Chapter 6 §6.4–§6.5](06-grand-unification-and-stress-testing.md)).
 
 - **Action Items**:
-  1. **Scan for shared isomorphic cores**: check whether other pillars in the repository revolve around the same underlying object; if so, smelt them horizontally first;
-  2. **Deploy a frontier problem matrix**: choose 3–5 structurally distinct open problems and record, per problem, *why the current master theorem cannot close it*;
-  3. **Forge cards by gap type**: domain too narrow / missing dual pairing bridge / one-sided polarity;
+  1. **Target-anchored spiral siege (Convergent Spiral)**: Probe the main target $P^*$ until hitting a wall and log the exact gap specification $\Delta_k$ $\to$ step back to solve an associated intermediate problem strictly bound to $\Delta_k$ and distill the win into a reusable card $\to$ re-attack $P^*$ and verify monotonic progress to a deeper gap $\Delta_{k+1}$ (if hitting the exact same nullspace, return to Phase 2 for a dual barrier audit; if hitting a recognized hard boundary, freeze it into a Phase 4 Honest Conditional Interface);
+  2. **Scan for shared isomorphic cores**: check whether other pillars in the repository revolve around the same underlying object; if so, smelt them horizontally first;
+  3. **Deploy a frontier problem matrix (Divergent Flywheel)**: choose 3–5 structurally distinct open problems, record *why the current master theorem cannot close each*, and forge cards by gap type (domain too narrow / missing dual pairing bridge / one-sided polarity);
   4. **Re-fuse and regress**: after merging a new card, recompile every prior module and rerun every zero-axiom witness so new cards never silently break old results;
   5. **Log isomorphic collisions**: when a new card matches an upstream proof skeleton derived independently, mark it in the ledger as a *canonical structure confirmation point*.
 
@@ -109,7 +109,7 @@ A living theoretical system keeps two equally rigorous ledgers:
 
 ## Twelve-Point Pre-Flight Checklist
 
-Before committing weeks to any new proof attempt, theoretical abstraction, or formal tool, audit against ten questions:
+Before committing weeks to any new proof attempt, theoretical abstraction, or formal tool, audit against twelve questions:
 
 1. **Canonical Form**: Have all trivial scalings and redundant variables been stripped down to a single canonical equation or inequality?
 2. **Near-Miss Audit**: Do I hold an explicit small-scale ledger of trivial solutions and near-misses, and does my proposed argument invoke the exact constraint that excludes those near-misses?

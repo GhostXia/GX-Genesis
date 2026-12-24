@@ -25,7 +25,7 @@ flowchart TD
     C1["Output: Formal Tombstone Certificate (No-Go / Barrier)\nSeals dead routes permanently · Nullspace reveals missing observables"]
     D["Stage IV · Injecting the Six Generative Mechanisms\n① Obstruction Reification  ② Exact Identity & Bilinear Dispersion  ③ Variational Relaxation\n④ Duality & Cross-Domain Dictionary  ⑤ Weight Switching & Asymmetric Coupling  ⑥ Tensor/Moment Amplification"]
     E["Stage V · Axiomatic Distillation & Kernel Decoupling (The Rising Sea)\nZero-dependency algebraic engine + Cleared-denominator certificates + Honest conditional interfaces"]
-    F["Stage VI · Cross-Pillar Unification, Dual-Error Hardening & Stress-Testing Flywheel\nIsomorphic core smelting · Y = Z + G + L noise immunity · Frontier problem stress-tests forging new cards"]
+    F["Stage VI · Cross-Pillar Unification, Dual Flywheels & Spiral Siege\nDivergent Flywheel: Stress-test master theorem · Convergent Spiral: Hit wall on main target → solve linked problems → re-attack"]
     G["Deliverable: Universal Multi-Card Theory / Reusable Formal Toolkit"]
 
     A --> B
@@ -36,7 +36,7 @@ flowchart TD
     D --> E
     E --> F
     F --> G
-    F -. "Cross-domain stress-test exposes gap → forges Card n+1" .-> D
+    F -. "Re-attacking main target / stress-test exposes next gap → forges Card n+1" .-> D
 ```
 
 ---
@@ -50,7 +50,7 @@ flowchart TD
 | **Chapter 3** | **Historical Autopsies: How Five Classic Deadlocks Birthed New Theories** | How were Kummer's ideals, Selberg–Chen sieves, Vaughan's bilinear method, Maynard's variational weights, and Weil–Deligne trace methods forced into existence? | [EN](chapters/03-historical-autopsies.md) · [中文](chapters/03-historical-autopsies.zh-CN.md) |
 | **Chapter 4** | **Theory Genesis in the Era of AI & Kernel Verification** | How do we upgrade human intuition into five closed-loop discovery engines pairing an untrusted exploratory sandbox with a zero-axiom formal kernel, and what engineering discipline did live combat teach? | [EN](chapters/04-ai-formal-genesis-engine.md) · [中文](chapters/04-ai-formal-genesis-engine.zh-CN.md) |
 | **Chapter 5** | **Operational Playbook: Attacking an Open Conjecture from Zero** | Faced with a brand-new problem, what do we compute on Day 1, when do we pivot to proving a barrier, how do symptoms map to mechanisms, and when do we move to cross-problem universalization? | [EN](chapters/05-operational-playbook.md) · [中文](chapters/05-operational-playbook.zh-CN.md) |
-| **Chapter 6** | **Cross-Pillar Unification, Multi-Card Robustness & Stress-Testing Flywheel** | How do local proof tools mature into universal multi-card frameworks via horizontal unification, dual-error hardening, and frontier stress-tests? | [EN](chapters/06-grand-unification-and-stress-testing.md) · [中文](chapters/06-grand-unification-and-stress-testing.zh-CN.md) |
+| **Chapter 6** | **Cross-Pillar Unification, Multi-Card Robustness & Dual-Flywheel Spiral Siege** | How do local tools mature into universal frameworks via horizontal unification, cross-problem stress-tests, and target-anchored spiral sieges? | [EN](chapters/06-grand-unification-and-stress-testing.md) · [中文](chapters/06-grand-unification-and-stress-testing.zh-CN.md) |
 
 ---
 

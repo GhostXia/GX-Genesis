@@ -25,7 +25,7 @@ flowchart TD
     C1["输出：形式化阴性墓碑证书 (No-Go / Barrier)\n永久封存死路 · 零空间直接指明缺失的可观测量"]
     D["阶段 IV · 六大破缺与发生机制注入\n① 障碍实体化  ② 精确恒等式与双线性色散  ③ 变分松弛与参数升维\n④ 对偶翻转与跨域词典  ⑤ 权函数开关与非对称耦合  ⑥ 张量幂/高阶矩放大"]
     E["阶段 V · 公理化蒸馏与内核解耦 (海平面上升)\n纯代数无条件引擎 + 自动清分母整数证书 + 诚实条件接口"]
-    F["阶段 VI · 跨专题横向大融合、双误差稳健化与以题养理飞轮\n同构核熔炼 · Y = Z + G + L 抗盲区污染 · 跨领域开放题压力测试逼出新方法卡"]
+    F["阶段 VI · 跨专题大融合、双飞轮演化与螺旋迂回攻坚\n发散飞轮：大定理试万题逼普适 · 收敛螺旋：主目标碰壁 → 关联题养理 → 重撞析新缺口"]
     G["产出：普适大定理体系 / 可复用形式化工具箱"]
 
     A --> B
@@ -36,7 +36,7 @@ flowchart TD
     D --> E
     E --> F
     F --> G
-    F -. "跨题实测暴露新缺口 → 反哺下一张方法卡" .-> D
+    F -. "重撞主目标 / 跨题实测暴露新缺口 → 反哺下一张方法卡" .-> D
 ```
 
 ---
@@ -50,7 +50,7 @@ flowchart TD
 | **第三章** | **历史破局解剖：五个经典死结如何催生新理论** | Kummer 理想数、Selberg–陈景润筛法、Vaughan 双线性、Maynard 变分筛、Weil–Deligne 迹公式是如何被“逼”出来的？ | [中文](chapters/03-historical-autopsies.zh-CN.md) · [EN](chapters/03-historical-autopsies.md) |
 | **第四章** | **AI × 机器核验时代的开创引擎与工程架构** | 如何把前人的手工灵感升级为“不可信探索沙盒 + 零公理形式化内核”的五大自动化发现闭环？真实形式化作战总结出哪些工程纪律？ | [中文](chapters/04-ai-formal-genesis-engine.zh-CN.md) · [EN](chapters/04-ai-formal-genesis-engine.md) |
 | **第五章** | **实战攻坚手册：从零切入未解难题的标准作业闭环** | 面对一个全新猜想或理论瓶颈，第一步算什么、何时停手证障碍、按什么症状选破局机制、何时转入跨题普适化？ | [中文](chapters/05-operational-playbook.zh-CN.md) · [EN](chapters/05-operational-playbook.md) |
-| **第六章** | **理论大融合、多卡稳健化与跨题压力测试飞轮** | 如何把局部新工具横向熔炼为跨领域大定理，经双误差稳健化与多轮前沿题压力测试逼出普适体系？ | [中文](chapters/06-grand-unification-and-stress-testing.zh-CN.md) · [EN](chapters/06-grand-unification-and-stress-testing.md) |
+| **第六章** | **理论大融合、多卡稳健化与双飞轮螺旋攻坚** | 如何把局部新工具熔炼为跨领域大定理，并通过“以理试万题”与“主目标碰壁 $\to$ 关联题养理 $\to$ 再撞”双飞轮逼出普适体系？ | [中文](chapters/06-grand-unification-and-stress-testing.zh-CN.md) · [EN](chapters/06-grand-unification-and-stress-testing.md) |
 
 ---
 

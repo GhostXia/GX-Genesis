@@ -107,3 +107,46 @@ flowchart TD
 
 > [!IMPORTANT]
 > **The Convergence Criterion for Canonical Theory**: When a new card derived purely from first principles to patch a gap in your unified framework (such as Card 6's Fejér autocorrelation pairing and CRT multiplicativity) independently reproduces the exact structural decomposition discovered separately on a frontier benchmark problem, your theory has locked onto **canonical mathematical reality**.
+
+---
+
+## 6.5 Target-Anchored Spiral Siege: Hit Wall $\to$ Strengthen via Linked Problems $\to$ Re-Attack
+
+Section 6.4 describes a **divergent flywheel anchored on an existing master theorem**; when confronting an **over-hard main target $P^*$** far beyond current tools (such as Fermat's Last Theorem, binary Goldbach, or high-genus Diophantine conjectures), live discovery runs its **exact dual—a convergent spiral siege anchored on $P^*$**:
+
+> **Core Loop**: Attempt to prove the main target $P^*$ with current tools $\longrightarrow$ hit a wall and extract the exact gap $\Delta_k$ $\longrightarrow$ step back deliberately to solve an associated intermediate problem $Q_k$ bound to $\Delta_k$, distilling its mechanism to strengthen your theorem suite $\longrightarrow$ re-attack $P^*$ with the stronger theory $\longrightarrow$ pierce $\Delta_k$ to uncover a deeper gap $\Delta_{k+1}$ $\longrightarrow$ repeat spirally.
+
+```mermaid
+flowchart TD
+    P["Anchor Over-Hard Main Target P*"]
+    A["Round k Direct Attack\nAttempt P* with current theorem suite V_k"]
+    B{"Closed directly?"}
+    WIN["Main Target P* Unconditionally Proved"]
+    G["Hit Wall & Extract Exact Gap Δ_k\n(missing algebraic domain / dual bridge / error bound)"]
+    HARD{"Does Δ_k hit a recognized hard boundary?\n(e.g., GRH / tower height / pointwise Möbius)"}
+    COND["Controlled Convergence Exit:\nFreeze Δ_k into Honest Conditional Bridge (if/)\nPreserve all Round 1..k unconditional theorems"]
+    SIDE["Detour to Linked Problem Q_k\n(strictly bound to Δ_k; no aimless side-quests)"]
+    UP["Distill Q_k win into a universal card\nStrengthen theorem suite: V_k → V_(k+1)"]
+
+    P --> A --> B
+    B -- "Yes" --> WIN
+    B -- "No" --> G --> HARD
+    HARD -- "Yes (prevent infinite spin)" --> COND
+    HARD -- "No" --> SIDE --> UP
+    UP -- "Re-attack P* with V_(k+1)\nVerify monotonic advance to Δ_(k+1)" --> A
+```
+
+### Dual-Flywheel Comparison: Convergent Spiral vs. Divergent Flywheel
+
+| Dimension | Convergent Spiral (§6.5 · Target-Anchored) | Divergent Flywheel (§6.4 · Cross-Problem Stress-Test) |
+| :--- | :--- | :--- |
+| **Fixed Anchor** | A single over-hard main target $P^*$ | An existing multi-card master theorem $V_n$ |
+| **Primary Purpose** | Peel an intractable target layer by layer using linked problems to forge stronger weapons | Audit the universality of $V_n$ and prevent closed-world overfitting |
+| **Historical Archetype** | Wiles on Fermat's Last Theorem (hit wall $\to$ solved Galois deformation & Taylor–Wiles patching $\to$ re-attacked) | Grothendieck's Rising Sea; cross-domain generalization of Large Sieve / dispersion methods |
+| **Halting Criterion** | $P^*$ closes, or $\Delta_k$ converges to a recognized hard boundary frozen in `if/` | Two consecutive deployment rounds expose no new gap class, or isomorphic collision with upstream proof skeletons |
+
+### Three Hard Guardrails Preventing Spiral Degeneration
+
+1. **Gap-Bound Side Selection (Anti-Side-Quest Drift)**: Never pick $Q_k$ merely because it shares a topic tag with $P^*$. $Q_k$ must target the exact missing structure named in $\Delta_k$, and every win on $Q_k$ must be distilled into a problem-independent unconditional card before returning to $P^*$.
+2. **Monotonic Progress Criterion (Anti-Same-Wall Cycling)**: When re-attacking $P^*$ with $V_{k+1}$, verify measurable advance—either $\Delta_k$ breaks to reveal a deeper gap $\Delta_{k+1}$, or $\Delta_k$ shrinks quantitatively (lower threshold exponent or fewer open branches). If $V_{k+1}$ stalls on the **exact same nullspace or dual barrier**, the linked problem was mis-targeted; trigger a Phase 2 dual barrier audit immediately rather than grinding more similar side problems.
+3. **Hard-Boundary Convergence (Anti-Infinite Spin)**: Once a layer $\Delta_k$ is diagnosed as colliding with a recognized open wall in mathematics, exit the spiral cleanly—encapsulate `Δ_k → P*` inside a zero-global-axiom `structure` bridge so all unconditional theorems forged across Rounds $1 \dots k$ stand immediately as reusable public infrastructure.

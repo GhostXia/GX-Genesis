@@ -101,23 +101,28 @@ When attacking major open conjectures, two failure modes must be avoided equally
 
 ---
 
-### Loop E: Cross-Problem Stress-Testing & Card Back-Propagation Flywheel (Chapter 6)
+### Loop E: Dual-Flywheel Evolution — Target-Anchored Spiral Siege & Cross-Problem Stress-Testing (Chapter 6)
 
-Loops A–D push one problem to its limit but cannot answer *"Is this theory universal?"* Loop E treats **the current master theorem suite itself** as the system under test:
+Loops A–D push structural breakthroughs inside a single problem, but when **the main target far exceeds current tools** or when one must verify **theoretical universality**, Loop E operates in two dual modes:
 
-1. **Deploy**: Select 3–5 frontier open problems with mutually distinct structure (product-set collisions, Sidon sets, powerful sums, shifted prime-factor chains, harmonic numerators) and attempt to close each with existing cards;
-2. **Failure Autopsy**: For each failure, answer exactly one question—*"Which universal structure is the current theorem missing?"*—and classify the gap as **domain too narrow** (e.g., primes $p$ only), **missing dual/pairing bridge** (e.g., difference energy without convolution–autocorrelation duality), or **one-sided polarity** (e.g., ascending divisibility chains without descending contraction);
-3. **Forge a Card**: Encode the gap as a zero-dependency kernel card accompanied by a zero-axiom concrete computational witness (e.g., kernel `decide` on CRT tensor factorization at $q = 15 = 3 \times 5$);
-4. **Re-Fuse**: Merge the new card into the master entry point as $V_{n+1}$ and redeploy.
+- **Mode E1 · Target-Anchored Spiral Siege (for over-hard main targets)**:
+  1. **Direct Probe**: Attempt to prove the main target $P^*$ with the current theorem suite; upon hitting a wall, extract the exact failure gap $\Delta_k$;
+  2. **Gap-Bound Side Problem**: Step back deliberately from $P^*$ and solve an intermediate associated problem $Q_k$ explicitly bound to the missing structure in $\Delta_k$;
+  3. **Distill & Strengthen**: Distill the mechanism that solved $Q_k$ into a reusable unconditional card and merge it into the theorem suite as $V_{k+1}$;
+  4. **Re-Attack Main Target**: Throw $V_{k+1}$ back against $P^*$—piercing $\Delta_k$ to uncover the next, deeper gap $\Delta_{k+1}$—and repeat until $P^*$ closes or $\Delta_k$ converges onto a recognized hard boundary frozen inside an Honest Conditional Interface (governed by the three guardrails in Chapter 6 §6.5: gap-binding, monotonic progress, and hard-boundary convergence).
+- **Mode E2 · Cross-Problem Stress-Testing Flywheel (for universalization)**:
+  1. **Deploy**: Select 3–5 frontier open problems with mutually distinct structure (product-set collisions, Sidon sets, powerful sums, shifted prime-factor chains, harmonic numerators) and attempt to close each with existing cards;
+  2. **Failure Autopsy**: For each failure, answer exactly one question—*"Which universal structure is the current theorem missing?"*—and classify the gap as **domain too narrow** (e.g., primes $p$ only), **missing dual/pairing bridge** (e.g., difference energy without convolution–autocorrelation duality), or **one-sided polarity** (e.g., ascending divisibility chains without descending contraction);
+  3. **Forge & Re-Fuse**: Encode the gap as a zero-dependency kernel card with a zero-axiom computational witness, merge it into $V_{n+1}$, and redeploy.
 
 > [!NOTE]
-> Loop E halts not when problems are solved, but when **two consecutive deployment rounds expose no new gap type**, or when a newly forged card independently reproduces the proof skeleton evolved upstream on a frontier problem (Chapter 6 §6.4).
+> Mode E1 halts when **$P^*$ closes** or **$\Delta_k$ converges to a recognized hard boundary (handed off to Loop D's Honest Conditional Interface)**; Mode E2 halts when **two consecutive deployment rounds expose no new gap type**, or when a newly forged card independently reproduces an upstream proof skeleton (Chapter 6 §6.4–§6.5).
 
 ---
 
 ## 4.3 Standard Five-Layer Architecture for Formal Genesis Repositories
 
-Combining all four loops yields a clean five-layer modular architecture for any new mathematical problem or toolkit:
+Combining all five loops yields a clean five-layer modular architecture for any new mathematical problem or toolkit:
 
 | Layer | Module Role | Kernel Trust Level | Core Responsibility |
 | :--- | :--- | :--- | :--- |
