@@ -48,9 +48,9 @@ flowchart LR
 
 ---
 
-## 4.2 The Four Automated Genesis Loops
+## 4.2 The Five Automated Genesis Loops
 
-Operationalizing the six generative mechanisms of Chapter 2 yields four concrete, self-driving discovery loops:
+Operationalizing the six generative mechanisms of Chapter 2 yields five concrete, self-driving discovery loops (Loops A–D target a single problem; Loop E targets cross-problem universality):
 
 ### Loop A: CEGIS Barrier-to-Observable Expansion Engine (Mechanisms I & IV)
 
@@ -101,6 +101,20 @@ When attacking major open conjectures, two failure modes must be avoided equally
 
 ---
 
+### Loop E: Cross-Problem Stress-Testing & Card Back-Propagation Flywheel (Chapter 6)
+
+Loops A–D push one problem to its limit but cannot answer *"Is this theory universal?"* Loop E treats **the current master theorem suite itself** as the system under test:
+
+1. **Deploy**: Select 3–5 frontier open problems with mutually distinct structure (product-set collisions, Sidon sets, powerful sums, shifted prime-factor chains, harmonic numerators) and attempt to close each with existing cards;
+2. **Failure Autopsy**: For each failure, answer exactly one question—*"Which universal structure is the current theorem missing?"*—and classify the gap as **domain too narrow** (e.g., primes $p$ only), **missing dual/pairing bridge** (e.g., difference energy without convolution–autocorrelation duality), or **one-sided polarity** (e.g., ascending divisibility chains without descending contraction);
+3. **Forge a Card**: Encode the gap as a zero-dependency kernel card accompanied by a zero-axiom concrete computational witness (e.g., kernel `decide` on CRT tensor factorization at $q = 15 = 3 \times 5$);
+4. **Re-Fuse**: Merge the new card into the master entry point as $V_{n+1}$ and redeploy.
+
+> [!NOTE]
+> Loop E halts not when problems are solved, but when **two consecutive deployment rounds expose no new gap type**, or when a newly forged card independently reproduces the proof skeleton evolved upstream on a frontier problem (Chapter 6 §6.4).
+
+---
+
 ## 4.3 Standard Five-Layer Architecture for Formal Genesis Repositories
 
 Combining all four loops yields a clean five-layer modular architecture for any new mathematical problem or toolkit:
@@ -112,6 +126,25 @@ Combining all four loops yields a clean five-layer modular architecture for any 
 | **L3 · Tombstone & Barrier Certificates** | `lean/pure/*BarrierCerts.lean` | **100% Unconditional Kernel Trust** | Zero-axiom impossibility theorems certifying exact alias pairs, Farkas cone barriers, explicit counterexamples, and method exponent gaps |
 | **L4 · Honest Conditional Bridges** | `if/*Bridge.lean` | **Kernel-Checked Implication (Explicit Hypothesis)** | Physically isolated from unconditional directories; encapsulates open inputs as explicit `structure` parameters and proves end-to-end closure |
 | **L5 · Exploratory & Compiler Toolchain** | `tools/*.py` | **Untrusted (Candidate Synthesis Only)** | Finite micro-labs, exact RREF ablation finders, LP/SDP variational solvers, adversarial counterexample hunters, and `Python → Lean` compilers |
+
+---
+
+## 4.4 Engineering Discipline: Ten Hard Lessons from Live Formal Combat
+
+Every lesson below comes from real submissions, errors, and fixes in `GX-Math` and on the ProofMesh platform—engineering knowledge textbooks never record but every formalizer eventually pays for:
+
+| # | Symptom | Discipline |
+| :--- | :--- | :--- |
+| 1 | Remote verification queues stall iteration | **Local-first**: compile with the identical local Lean version to zero errors and warnings before formal submission; use remote only for the trusted receipt |
+| 2 | Huge exponents (`2^A`, `(log N)^64`) trigger kernel evaluation or `isDefEq` unfolding blow-ups | **Opaque constants**: abstract large powers into opaque local definitions (`L64`, `QN`) or existential constants (`∃ C`); never let the kernel unfold them |
+| 3 | Pointwise inequalities inside one large proof keep failing | **Extract parameterized lemmas**: isolate pointwise indicator inequalities as standalone parameterized lemmas; the main proof only assembles |
+| 4 | Platform forbids certain attributes (e.g., `@[fun_prop]`) | **Explicit composition**: chain analyticity/meromorphy lemmas explicitly instead of relying on forbidden automation |
+| 5 | One submission exposes 5–9 small errors | **Batch fixes**: repair every reported error per round before recompiling |
+| 6 | Decomposition abused for score farming (copying parent goals, vacuous children, false-premise closure) | **Non-degenerate decomposition**: every child must be non-trivial, independently true, and genuinely easier; if a parent looks false, report the counterexample and release |
+| 7 | Prolonged absence of real progress | **Stop-loss pause**: set a no-progress time budget; on expiry, pause and log partial results and gaps to the ledger |
+| 8 | Absolute local paths leak into docs and scripts | **Pre-publish sanitization**: scan the whole repository and convert to repository-relative paths as a mandatory pre-push check |
+| 9 | Axiom conventions diverge between your modules and an external benchmark | **Third-party compliance audit**: run the benchmark's own audit script (e.g., `check_lean_kit.py`) over all modules for axiom and hypothesis-leak checks |
+| 10 | Concrete finite facts are awkward to derive from general lemmas | **Zero-axiom computational witnesses**: use kernel-decidable computation on finite instances so certificates carry `NONE (0 axioms)`, serving as independent calibration points for general theorems |
 
 ---
 

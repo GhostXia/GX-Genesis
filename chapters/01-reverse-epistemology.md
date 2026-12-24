@@ -29,6 +29,8 @@ Across number theory, algebra, analysis, and geometry, breakthroughs that establ
 No non-trivial theory begins with axioms; it begins with **high-density concrete calculation**.
 - Euler and Gauss computed thousands of primes, partitions, and quadratic residues by hand; Ramanujan expanded high-order $q$-series coefficients across notebooks.
 - The goal of micro-scale computation is not merely to guess a statement, but to detect **anomalous rigidity**—quantities that naive random heuristics predict should fluctuate freely, yet lock stubbornly onto specific residue classes, signs, or submanifolds—and conversely to locate **near-misses** around conjectured impossibilities to measure how tight the true constraints really are.
+- **Combat Technique A · The Minimal Conspiracy Perturbation Test**: Before investing in a proof by contradiction (e.g., assuming an even integer admits zero Goldbach partitions $R(N)=0$ and back-chaining necessary conditions), explicitly construct the **minimal surgical deletion set** $\mathbb{P}'$ from actual primes and measure how much it perturbs classical global laws (AP distribution, $\Lambda * 1 = \log$, neighbor survival rates). Any back-chained condition whose empirical perturbation sits smaller than analytic error bars is eliminated in seconds—while structured oscillations in neighbor survival rates frequently reveal exact Euler-product selection rules.
+- **Combat Technique B · Anti-Goodhart Adversarial Blind Testing**: Every proposed statistic or invariant must be tested immediately at small scale against **mass-matched adversaries** (e.g., sifted semiprime / even-factor distributions) to strip away truncation artifacts and small-modulus congruence mirages before a single line of formal proof is attempted.
 
 ### Stage II: Naive Direct Attack & Exact Failure Localization
 Apply the strongest standard tools currently available directly against the target until the proof breaks down completely.
@@ -72,9 +74,9 @@ As Imre Lakatos demonstrated in *Proofs and Refutations*, **deep definitions are
 
 ---
 
-## 1.4 Three Classic Anti-Patterns in Theory Creation
+## 1.4 Four Classic Anti-Patterns in Theory Creation
 
-Attempts to build new theories or formal tools fail most predictably along three anti-patterns:
+Attempts to build new theories or formal tools fail most predictably along four anti-patterns:
 
 ### Anti-Pattern 1: Premature Abstraction Without a Deadlock
 Inventing elaborate categorical vocabulary, heavy notation, or sweeping axioms before colliding with a single concrete technical obstruction.
@@ -87,6 +89,10 @@ Attempting to cross a threshold via finer partial summation or deeper inclusion-
 ### Anti-Pattern 3: Ad-Hoc Patch Accumulation Without Rising-Sea Distillation
 Writing bespoke, number-coupled tricks for Branch A, then nearly identical ad-hoc tricks for Branch B, content with manual case-by-case exhaustion without factoring out a shared algebraic engine.
 - **Consequence**: Proof complexity balloons linearly or exponentially with branch count and transfers zero leverage to the next problem. True theory genesis requires **axiomatic distillation** immediately after conquering two or three representative hard branches—reducing all remaining branches to finite certificate generation.
+
+### Anti-Pattern 4: Metaphorical Cross-Disciplinary Analogy Without an Exact Operator Dictionary
+Physics, information theory, and geometry are fertile sources of mathematical invention (e.g., *"the same atom behaves differently across energy bands"*, *"channel aliasing and signal-to-noise"*), yet stopping at poetic metaphor breeds illusion or hidden parameter regressions.
+- **The Discipline**: Every cross-disciplinary intuition must be compiled immediately into an **item-by-item formal operator dictionary** and checked for scaling regressions—for instance, translating "energy-band excitation" strictly into unitary Archimedean twists $n^{it}$ (whose modulus $|n^{it}| = 1$ preserves sieve dimension $\kappa = 1$, avoiding the $\kappa = 2$ dimension blow-up of $r_2(n)^2$ weights), mapping "single-particle states vs. two-particle continuum" onto simple poles of $-\zeta'/\zeta$ versus logarithmic branch singularities of semiprime convolutions, and auditing high-frequency band localization via Inverse Participation Ratios $\mathrm{IPR} = L^4/(L^2)^2$ against adversarial ensembles. **If an analogy translates into exact operators and survives adversarial blind tests, it is a cross-domain dictionary; otherwise it is mere rhetoric.**
 
 ---
 

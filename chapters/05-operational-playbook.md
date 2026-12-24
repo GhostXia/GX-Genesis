@@ -61,6 +61,17 @@ Match the exact deadlock symptom exposed in Phase 2 against the prescriptive mat
 
 ---
 
+### Advanced Symptom Supplement (from Grand Unification & Cross-Problem Combat)
+
+| Observed Deadlock Symptom | Futile Move to Avoid | Mechanism to Inject | Concrete Prescription |
+| :--- | :--- | :--- | :--- |
+| **Symptom G**: Each new observable closes one scale, but a late counterexample reappears at the next ($p^2 \to p^3 \to \cdots$) | Appending prime powers to the observable pool one level at a time | **Mechanism I (Ladder Axiomatization) + Orthogonal Jump Operator** | Prove the entire infinite blindness ladder first, then change operator degree: one bilinear convolution $\tau = \zeta * \zeta$ or asymmetric quadratic moment jumps every level |
+| **Symptom H**: The zero-noise theorem is elegant, but real data carries arbitrarily large modular-balanced noise | Bounding noise termwise in absolute value | **Dual-Error Decomposition $Y = Z + G + L$** | Choose a dual witness or energy functional orthogonal to the blind-spot kernel so $G$ vanishes exactly; bound only the small energy error $L$ via Cauchy–Schwarz |
+| **Symptom I**: Signed sums are orders of magnitude smaller than triangle-inequality bounds | Importing complex-analysis libraries for Fourier expansion | **Mechanism IV (Complex-Free Integer Spectral Duality)** | Expand Ramanujan sums via Kluyver–Möbius, rewrite collision sums as residue-class $L^2$ squares, and read off nonnegativity directly |
+| **Symptom J**: The theorem holds for prime moduli, but the problem needs prime-power or composite moduli | Re-proving per modulus | **$p$-adic Tree Variance + CRT Tensor Factorization** | Generalize to all $p^k$, then glue via coprime multiplicativity $E_{q_1 q_2}(w_1 \otimes w_2) = E_{q_1}(w_1)E_{q_2}(w_2)$ |
+
+---
+
 ## Phase 4: Axiomatic Distillation & Three-Way Decoupling
 
 **Objective**: The moment a breakthrough route works on two or three concrete branches or medium scale $N$, **stop manual copy-pasting** and raise the sea level:
@@ -83,7 +94,20 @@ A living theoretical system keeps two equally rigorous ledgers:
 
 ---
 
-## Ten-Point Pre-Flight Checklist
+## Phase 6: Cross-Problem Stress-Testing & Universalization
+
+**Objective**: Once single-problem tools and a multi-card master theorem exist, push them deliberately onto unfamiliar problems and let failures feed the theory (see [Chapter 6](06-grand-unification-and-stress-testing.md)).
+
+- **Action Items**:
+  1. **Scan for shared isomorphic cores**: check whether other pillars in the repository revolve around the same underlying object; if so, smelt them horizontally first;
+  2. **Deploy a frontier problem matrix**: choose 3–5 structurally distinct open problems and record, per problem, *why the current master theorem cannot close it*;
+  3. **Forge cards by gap type**: domain too narrow / missing dual pairing bridge / one-sided polarity;
+  4. **Re-fuse and regress**: after merging a new card, recompile every prior module and rerun every zero-axiom witness so new cards never silently break old results;
+  5. **Log isomorphic collisions**: when a new card matches an upstream proof skeleton derived independently, mark it in the ledger as a *canonical structure confirmation point*.
+
+---
+
+## Twelve-Point Pre-Flight Checklist
 
 Before committing weeks to any new proof attempt, theoretical abstraction, or formal tool, audit against ten questions:
 
@@ -97,3 +121,10 @@ Before committing weeks to any new proof attempt, theoretical abstraction, or fo
 8. **Cleared-Denominator Zero Trust**: Are all numerically discovered weights and dual multipliers converted into exact cleared-denominator integer witnesses for the kernel?
 9. **Engine–Data Separation**: Closing the $100$-th sibling branch—will it require $1000$ new lines of hand-written proof, or one new integer tuple emitted by a compiler?
 10. **Honest Isolation**: Is every remaining open hypothesis encapsulated as a zero-global-axiom `structure` parameter with an explicitly measured numerical gap?
+
+11. **Noise Typing**: Has the error my theorem faces on real data been split into *arbitrarily large but kernel-confined $G$* and *small-energy $L$*, each handled separately?
+12. **Universality Field Test**: Have I deployed the current master theorem against at least three structurally distinct unfamiliar problems and logged every *"why it fails"* diagnosis?
+
+---
+
+**Next Chapter**: [Chapter 6 · Cross-Pillar Unification, Multi-Card Robustness & Stress-Testing Flywheel](06-grand-unification-and-stress-testing.md)

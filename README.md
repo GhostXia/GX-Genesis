@@ -25,16 +25,18 @@ flowchart TD
     C1["Output: Formal Tombstone Certificate (No-Go / Barrier)\nSeals dead routes permanently · Nullspace reveals missing observables"]
     D["Stage IV · Injecting the Six Generative Mechanisms\n① Obstruction Reification  ② Exact Identity & Bilinear Dispersion  ③ Variational Relaxation\n④ Duality & Cross-Domain Dictionary  ⑤ Weight Switching & Asymmetric Coupling  ⑥ Tensor/Moment Amplification"]
     E["Stage V · Axiomatic Distillation & Kernel Decoupling (The Rising Sea)\nZero-dependency algebraic engine + Cleared-denominator certificates + Honest conditional interfaces"]
-    F["Deliverable: New Proof / New Theoretical Framework / Reusable Formal Toolkit"]
+    F["Stage VI · Cross-Pillar Unification, Dual-Error Hardening & Stress-Testing Flywheel\nIsomorphic core smelting · Y = Z + G + L noise immunity · Frontier problem stress-tests forging new cards"]
+    G["Deliverable: Universal Multi-Card Theory / Reusable Formal Toolkit"]
 
     A --> B
     B --> C
     C -- "Exact alias pair exists (unbreakable under current observables)" --> C1
-    C1 -- "Expand observable space / inject symmetry-breaking operator" --> D
+    C1 -- "Expand observable space / inject jump operator" --> D
     C -- "No structural barrier (technical loss only)" --> D
     D --> E
     E --> F
-    F -. "Feeds higher-order problems" .-> A
+    F --> G
+    F -. "Cross-domain stress-test exposes gap → forges Card n+1" .-> D
 ```
 
 ---
@@ -46,8 +48,9 @@ flowchart TD
 | **Chapter 1** | **Reverse Epistemology: Discovery Order vs. Deductive Exposition** | Why does thinking in textbook order fail to produce new proofs? What are the 5 reverse stages of real discovery and the 3 classic anti-patterns? | [EN](chapters/01-reverse-epistemology.md) · [中文](chapters/01-reverse-epistemology.zh-CN.md) |
 | **Chapter 2** | **The Six Generative Mechanisms of Proof & Theory Creation** | What concrete operator templates do pioneers apply to pry open deadlocks and synthesize new mathematical structures? | [EN](chapters/02-six-generative-mechanisms.md) · [中文](chapters/02-six-generative-mechanisms.zh-CN.md) |
 | **Chapter 3** | **Historical Autopsies: How Five Classic Deadlocks Birthed New Theories** | How were Kummer's ideals, Selberg–Chen sieves, Vaughan's bilinear method, Maynard's variational weights, and Weil–Deligne trace methods forced into existence? | [EN](chapters/03-historical-autopsies.md) · [中文](chapters/03-historical-autopsies.zh-CN.md) |
-| **Chapter 4** | **Theory Genesis in the Era of AI & Kernel Verification** | How do we upgrade human intuition into four closed-loop discovery engines pairing an untrusted exploratory sandbox with a zero-axiom formal kernel? | [EN](chapters/04-ai-formal-genesis-engine.md) · [中文](chapters/04-ai-formal-genesis-engine.zh-CN.md) |
-| **Chapter 5** | **Operational Playbook: Attacking an Open Conjecture from Zero** | Faced with a brand-new problem, what do we compute on Day 1, when do we pivot to proving a barrier, and how do symptoms map to mechanisms? | [EN](chapters/05-operational-playbook.md) · [中文](chapters/05-operational-playbook.zh-CN.md) |
+| **Chapter 4** | **Theory Genesis in the Era of AI & Kernel Verification** | How do we upgrade human intuition into five closed-loop discovery engines pairing an untrusted exploratory sandbox with a zero-axiom formal kernel, and what engineering discipline did live combat teach? | [EN](chapters/04-ai-formal-genesis-engine.md) · [中文](chapters/04-ai-formal-genesis-engine.zh-CN.md) |
+| **Chapter 5** | **Operational Playbook: Attacking an Open Conjecture from Zero** | Faced with a brand-new problem, what do we compute on Day 1, when do we pivot to proving a barrier, how do symptoms map to mechanisms, and when do we move to cross-problem universalization? | [EN](chapters/05-operational-playbook.md) · [中文](chapters/05-operational-playbook.zh-CN.md) |
+| **Chapter 6** | **Cross-Pillar Unification, Multi-Card Robustness & Stress-Testing Flywheel** | How do local proof tools mature into universal multi-card frameworks via horizontal unification, dual-error hardening, and frontier stress-tests? | [EN](chapters/06-grand-unification-and-stress-testing.md) · [中文](chapters/06-grand-unification-and-stress-testing.zh-CN.md) |
 
 ---
 
@@ -68,8 +71,8 @@ flowchart TD
 
 The methodology codified here operates in direct tandem with ongoing formalizations in [`GX-Math`](https://github.com/GhostXia/GX-Math):
 
-- **Methodology guides formal attack**: `GX-Genesis` governs *which counterexamples to synthesize, which symmetry-breaking operators to test, and how to factor clean proof interfaces*;
-- **Kernel verification disciplines methodology**: every proposed mechanism is held to zero-`sorry`, standard-axiom-only kernel verification—successful routes become unconditional master theorems or honest conditional bridges, while failed routes are sealed as machine-checked Tombstone Certificates.
+- **Methodology guides formal attack**: `GX-Genesis` governs *which counterexamples to synthesize, which symmetry-breaking operators to test, how to factor clean proof interfaces, and how to stress-test emerging theories across frontier problems*;
+- **Live combat refines methodology**: battle-tested directly in [`GX-Math/parity-tools`](https://github.com/GhostXia/GX-Math/tree/main/parity-tools) (25 zero-dependency Lean 4.36.0 modules + multi-round CEGIS and 5D Maynard Rayleigh zero-axiom certificate compilers) and [`GX-Math/unified`](https://github.com/GhostXia/GX-Math/tree/main/unified) (the 6-card Grand Unification suite fusing valuation dynamics, $Y=Z+G+L$ dual-error robustness, complex-free Ramanujan additive energy, $p$-adic tree variance, CRT tensor factorization, and convolution–autocorrelation duality).
 
 ## Repository Conventions
 

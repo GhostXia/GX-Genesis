@@ -24,6 +24,8 @@ An attempt to prove uniqueness, injectivity, surjectivity, or exact recoverabili
 - **Algebraic & Cohomological Template**:
   - Failure of unique factorization (UFD) $\Longrightarrow$ define the ideal class group $\mathrm{Cl}(\mathcal{O}_K) = \mathcal{I}_K / \mathcal{P}_K$. Proving $p \nmid h_K$ (or exhausting a finite set of representative branches across cosets of $\mathrm{Cl}(\mathcal{O}_K)$) immediately restores infinite descent across a finite branch tree.
   - Failure of local-to-global gluing $\Longrightarrow$ reify the obstruction as $H^1$ cohomology or the Tate–Shafarevich group $\amalg$, turning a qualitative gluing failure into finite abelian group arithmetic.
+- **Higher-Order Ascent · Infinite Ladders & Orthogonal Jump Operators**:
+  When reifying kernels exposes an **infinite strictly descending blindness ladder** inside the current operator class (such as $m$-free divisibility observables satisfying $\ker \mathcal{O}_{2\text{-free}} \supsetneq \ker \mathcal{O}_{3\text{-free}} \supsetneq \cdots$, forever confusing $p^{m-1}$ with $p^m$), stop patching linearly and switch operator degree—injecting a single bilinear convolution observable $\tau = \zeta * \zeta$ ($\tau(p^m) - \tau(p^{m-1}) = 1$) or an asymmetric quadratic moment $Q(v+e_i)-Q(v+e_j) = 2(v_i - v_j)$ to **jump the entire infinite hierarchy in a single step**.
 
 ---
 
@@ -80,6 +82,10 @@ In primal space, local constraints exhibit tangled global coupling, obscuring wh
    **A dual feasible solution compiles directly into a constructive positivity proof certificate; a primal feasible alias pair compiles directly into a No-Go barrier certificate. Zero gray zone exists between them.**
 3. **Cross-Domain Geometric Dictionary ($\mathbb{Z} \leftrightarrow \mathbb{F}_q[T]$)**:
    The ring $\mathbb{Z}$ lacks derivatives, geometric deformations, and compact varieties. Over $\mathbb{F}_q[T]$, integers become polynomials, primes become irreducibles, and exponential sums become Frobenius traces $\operatorname{Tr}(\mathrm{Frob}, H^i_c)$ on $\ell$-adic sheaves. Pioneers regularly discover the true structural inequality first inside function-field cohomology (via Poincaré duality and weight filtrations) and then project that architecture back onto $\mathbb{Z}$.
+4. **Complex-Free Integer Spectral Duality**:
+   In machine-checked formalization, complex Fourier exponentials $e(ax/q)$ drag in heavy real/complex analysis dependencies. Much of discrete harmonic analysis—including $> 10^4\times$ signed collision cancellations—can be executed losslessly inside **100% pure `Int`** via **Kluyver–Möbius Ramanujan convolutions** $c_q(n) = (g_n * \mu)(q)$, **$p$-adic tree fiber variances**, and **integer convolution–autocorrelation Plancherel duality**
+   $$\sum_{z < Q} (u *_Q v)(z)^2 = \sum_{h < Q} \mathrm{auto}_Q(u, h)\cdot \mathrm{auto}_Q(v, h),$$
+   compatibly factoring across coprime moduli via CRT tensor products $E_{q_1 q_2}(w_1 \otimes w_2) = E_{q_1}(w_1) E_{q_2}(w_2)$.
 
 ---
 

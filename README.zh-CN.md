@@ -25,16 +25,18 @@ flowchart TD
     C1["输出：形式化阴性墓碑证书 (No-Go / Barrier)\n永久封存死路 · 零空间直接指明缺失的可观测量"]
     D["阶段 IV · 六大破缺与发生机制注入\n① 障碍实体化  ② 精确恒等式与双线性色散  ③ 变分松弛与参数升维\n④ 对偶翻转与跨域词典  ⑤ 权函数开关与非对称耦合  ⑥ 张量幂/高阶矩放大"]
     E["阶段 V · 公理化蒸馏与内核解耦 (海平面上升)\n纯代数无条件引擎 + 自动清分母整数证书 + 诚实条件接口"]
-    F["产出：全新证明 / 新理论体系 / 可复用形式化工具箱"]
+    F["阶段 VI · 跨专题横向大融合、双误差稳健化与以题养理飞轮\n同构核熔炼 · Y = Z + G + L 抗盲区污染 · 跨领域开放题压力测试逼出新方法卡"]
+    G["产出：普适大定理体系 / 可复用形式化工具箱"]
 
     A --> B
     B --> C
     C -- "存在精确别名对 (当前观测集不可破)" --> C1
-    C1 -- "扩张可观测空间 / 注入破缺算子" --> D
+    C1 -- "扩张可观测空间 / 注入跨阶跳跃算子" --> D
     C -- "无原理障碍 (仅技术损耗)" --> D
     D --> E
     E --> F
-    F -. "反馈至更高阶问题" .-> A
+    F --> G
+    F -. "跨题实测暴露新缺口 → 反哺下一张方法卡" .-> D
 ```
 
 ---
@@ -46,8 +48,9 @@ flowchart TD
 | **第一章** | **逆向发生学：真实发现顺序与演绎叙事的倒置** | 为什么按教科书顺序想不出新证明？前人真实的五步逆推闭环与三大伪路径是什么？ | [中文](chapters/01-reverse-epistemology.zh-CN.md) · [EN](chapters/01-reverse-epistemology.md) |
 | **第二章** | **创造新证明与新理论的六大核心发生机制** | 前人遇到死结时，具体用哪六种底层算子模板撬开僵局、无中生有造出新结构？ | [中文](chapters/02-six-generative-mechanisms.zh-CN.md) · [EN](chapters/02-six-generative-mechanisms.md) |
 | **第三章** | **历史破局解剖：五个经典死结如何催生新理论** | Kummer 理想数、Selberg–陈景润筛法、Vaughan 双线性、Maynard 变分筛、Weil–Deligne 迹公式是如何被“逼”出来的？ | [中文](chapters/03-historical-autopsies.zh-CN.md) · [EN](chapters/03-historical-autopsies.md) |
-| **第四章** | **AI × 机器核验时代的开创引擎与工程架构** | 如何把前人的手工灵感升级为“不可信探索沙盒 + 零公理形式化内核”的四大自动化发现闭环？ | [中文](chapters/04-ai-formal-genesis-engine.zh-CN.md) · [EN](chapters/04-ai-formal-genesis-engine.md) |
-| **第五章** | **实战攻坚手册：从零切入未解难题的标准作业闭环** | 面对一个全新猜想或理论瓶颈，第一步算什么、何时停手证障碍、按什么症状选破局机制？ | [中文](chapters/05-operational-playbook.zh-CN.md) · [EN](chapters/05-operational-playbook.md) |
+| **第四章** | **AI × 机器核验时代的开创引擎与工程架构** | 如何把前人的手工灵感升级为“不可信探索沙盒 + 零公理形式化内核”的五大自动化发现闭环？真实形式化作战总结出哪些工程纪律？ | [中文](chapters/04-ai-formal-genesis-engine.zh-CN.md) · [EN](chapters/04-ai-formal-genesis-engine.md) |
+| **第五章** | **实战攻坚手册：从零切入未解难题的标准作业闭环** | 面对一个全新猜想或理论瓶颈，第一步算什么、何时停手证障碍、按什么症状选破局机制、何时转入跨题普适化？ | [中文](chapters/05-operational-playbook.zh-CN.md) · [EN](chapters/05-operational-playbook.md) |
+| **第六章** | **理论大融合、多卡稳健化与跨题压力测试飞轮** | 如何把局部新工具横向熔炼为跨领域大定理，经双误差稳健化与多轮前沿题压力测试逼出普适体系？ | [中文](chapters/06-grand-unification-and-stress-testing.zh-CN.md) · [EN](chapters/06-grand-unification-and-stress-testing.md) |
 
 ---
 
@@ -68,8 +71,8 @@ flowchart TD
 
 本仓库提炼的方法论与 [`GX-Math`](https://github.com/GhostXia/GX-Math) 中的形式化研究主线互为表里：
 
-- **理论指导实践**：`GX-Genesis` 回答*“面对未解瓶颈，下一步该发明什么算子、构造什么反例、如何拆解接口”*；
-- **实践校准理论**：一切开创构想最终接受零 `sorry`、零自定义全局公理的形式化内核检验——走通的路径沉淀为无条件主定理或诚实条件闭环，走不通的路径固化为精确的阴性墓碑证书（Tombstone Certificate）。
+- **理论指导实践**：`GX-Genesis` 回答*“面对未解瓶颈，下一步该发明什么算子、构造什么反例、如何拆解接口、如何通过跨题压力测试锻造普适大定理”*；
+- **实践反哺理论**：在 [`GX-Math/parity-tools`](https://github.com/GhostXia/GX-Math/tree/main/parity-tools)（25 个零依赖纯 Lean 4.36.0 模块 + 多轮 CEGIS / 5 维 Maynard 瑞利商零公理证书编译器）与 [`GX-Math/unified`](https://github.com/GhostXia/GX-Math/tree/main/unified)（融合三大专题的六卡统一体系：动力可观测性、$Y=Z+G+L$ 双误差稳健分离、纯整数 Ramanujan 加性能量、$p$-进树方差、CRT 张量分解与卷积—自相关对偶）的实战检验中，不断反哺升级本仓库的发生学闭环。
 
 ## 仓库结构约定
 

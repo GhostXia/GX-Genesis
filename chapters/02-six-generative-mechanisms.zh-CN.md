@@ -24,6 +24,8 @@
 - **代数/上同调形式**：
   - 唯一分解整环（UFD）失效 $\Longrightarrow$ 定义主理想整环对主理想子群的商：理想类群 $\mathrm{Cl}(\mathcal{O}_K) = \mathcal{I}_K / \mathcal{P}_K$。只要证出类数 $h_K$ 不被指数 $p$ 整除（或用有限代表元覆盖商群的每个陪集分支），原本断裂的下降法立刻在有限分支树上恢复闭环！
   - 局部解拼不成全局解 $\Longrightarrow$ 定义 Tate–Shafarevich 群 $\amalg$ 或上同调群 $H^1$，将“拼不起来”转化为有限交换群的阶与配对计算。
+- **高阶演化 · 无限阶梯识别与正交跨阶跳跃算子（Infinite Hierarchy $\to$ Orthogonal Jump Operator）**：
+  当实体化零空间后发现同维度的修补会陷入**无限严格递降阶梯**（例如全体 $m$-无幂整除观测满足 $\ker \mathcal{O}_{2\text{-free}} \supsetneq \ker \mathcal{O}_{3\text{-free}} \supsetneq \cdots$，每一层都永远漏掉 $(p^{m-1}, p^m)$）时，不要在原线性空间里无穷追赶，而应直接切换算子代数阶数——例如注入单一双线性卷积 $\tau = \zeta * \zeta$（满足 $\tau(p^m) - \tau(p^{m-1}) = 1$）或非对称背景二次矩 $Q(v+e_i)-Q(v+e_j) = 2(v_i - v_j)$，**用单一正交算子一步跨越整条无限阶梯**。
 
 ---
 
@@ -80,6 +82,10 @@
    **对偶可行解直接给出正定理的构造性证明证书；原问题可行别名对直接给出不可能性定理的反例证书。两者必居其一，零灰色地带。**
 3. **跨域几何词典（$\mathbb{Z} \leftrightarrow \mathbb{F}_q[T]$）**：
    整数环 $\mathbb{Z}$ 上没有导数、没有几何形变、没有紧致代数簇；而在函数域 $\mathbb{F}_q[T]$ 中，整数对应多项式，素数对应不可约多项式，指数和对应代数簇上 $\ell$-进层的 Frobenius 自同态迹 $\operatorname{Tr}(\mathrm{Frob}, H^i_c)$。先在几何刚性极强的函数域里利用 Poincaré 对偶与权滤波找出真正的结构不等式，再寻找它在整数域的解析/筛法投影。
+4. **去复数化的纯整数谱对偶（Complex-Free Integer Spectral Duality）**：
+   在机器形式化与零依赖内核构建中，复指数 Fourier 变换 $e(ax/q)$ 往往带来沉重的实/复分析库负担。实战表明，许多核心频域正交性与高达 $10^4$ 倍以上的带符号碰撞相消，均可经由 **Kluyver–Möbius Ramanujan 卷积** $c_q(n) = (g_n * \mu)(q)$、**素数幂 $p$-进树纤维方差**以及**纯整数卷积—位移自相关内积对偶**
+   $$\sum_{z < Q} (u *_Q v)(z)^2 = \sum_{h < Q} \mathrm{auto}_Q(u, h)\cdot \mathrm{auto}_Q(v, h)$$
+   在 **100% 纯整数 `Int`** 中无损实现，并天然兼容中国剩余定理（CRT）张量乘性分解 $E_{q_1 q_2}(w_1 \otimes w_2) = E_{q_1}(w_1) E_{q_2}(w_2)$。
 
 ---
 
