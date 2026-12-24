@@ -6,7 +6,7 @@ English · [简体中文](06-grand-unification-and-stress-testing.zh-CN.md) · [
 
 Chapters 1 through 5 answered **how to crack a single open bottleneck and forge a first-generation tool**. Yet truly dominant mathematical theories—such as algebraic number theory, étale cohomology, or Arithmetic Tensor Geometry (ATG)—never remain single-problem devices; they mature into **universal theorem frameworks** governing an entire landscape of problems.
 
-Drawing directly from live formal combat in [`GX-Math`](https://github.com/GhostXia/GX-Math) (evolving 25 zero-dependency modules in `parity-tools/` into the multi-card grand unification suite in `unified/`), this chapter codifies the four higher-order mechanisms that elevate **local proof tools into universal multi-card theories**.
+Drawing directly from live formal combat in [`GX-Math`](https://github.com/GhostXia/GX-Math) (evolving 25 zero-dependency modules in `parity-tools/` into the 10-card, 13-module grand unification suite in `unified/`), this chapter codifies the five higher-order mechanisms and anti-pattern audits that elevate **local proof tools into genuinely unified universal theories**.
 
 ---
 
@@ -150,3 +150,44 @@ flowchart TD
 1. **Gap-Bound Side Selection (Anti-Side-Quest Drift)**: Never pick $Q_k$ merely because it shares a topic tag with $P^*$. $Q_k$ must target the exact missing structure named in $\Delta_k$, and every win on $Q_k$ must be distilled into a problem-independent unconditional card before returning to $P^*$.
 2. **Monotonic Progress Criterion (Anti-Same-Wall Cycling)**: When re-attacking $P^*$ with $V_{k+1}$, verify measurable advance—either $\Delta_k$ breaks to reveal a deeper gap $\Delta_{k+1}$, or $\Delta_k$ shrinks quantitatively (lower threshold exponent or fewer open branches). If $V_{k+1}$ stalls on the **exact same nullspace or dual barrier**, the linked problem was mis-targeted; trigger a Phase 2 dual barrier audit immediately rather than grinding more similar side problems.
 3. **Hard-Boundary Convergence (Anti-Infinite Spin)**: Once a layer $\Delta_k$ is diagnosed as colliding with a recognized open wall in mathematics, exit the spiral cleanly—encapsulate `Δ_k → P*` inside a zero-global-axiom `structure` bridge so all unconditional theorems forged across Rounds $1 \dots k$ stand immediately as reusable public infrastructure.
+
+### Live Combat Addendum: Four-Control Anti-Artifact Protocol & Dual Collision (Mode-E1 Parity Spiral)
+
+Four rounds of Mode-E1 spiral siege on the Parity Barrier in `GX-Math` established two mandatory micro-lab rules:
+1. **Four-Control Anti-Artifact Protocol**: Never benchmark primes solely against all integers. In Round 2, short-interval Fano variance dropped sharply on primes (`0.768`), yet the `rough.25` ($N^{0.25}$-rough even-$\Omega$ composite) control matched it (`0.749`)—exposing a pure **roughness artifact** rather than parity breaking. Only observables that clear all four controls (`global 1+λ`, `rough 0.15`, `rough 0.25`, and Dirichlet character twists)—such as `bandDivCount` (`0.000` on primes vs. `+1.051` with zero decay on `rough.25`)—earn promotion to a formal card (Card 9).
+2. **Empirical Collision Falsification + Kernel Catch**: In Round 4, numerical probing at $p = 3 \nmid N$ spiked by `4,876×`, refuting the naive conjecture $|R_p - R_{\text{unif}}| \le E_\perp$ and uncovering the exact linear cross-term $2 p D\,u_\perp(N \bmod p)$; Lean's kernel then caught a missing factor of $p$ in the initial manual algebra, locking Card 10B into an exact zero-error identity.
+
+---
+
+## 6.6 Anti-Pattern Audit: Conjunction Bundle vs. True Grand Unified Theorem
+
+Once a repository grows via §§6.4–6.5 to 8–10 independent cards, it faces a subtle, high-level **structural anti-pattern**:
+
+> [!CAUTION]
+> **Anti-Pattern — The Conjunction-Bundle Fallacy**:
+> Packing the independent input signatures of $n$ cards into one giant theorem returning `T₁ ∧ T₂ ∧ … ∧ Tₙ` (proved simply by `⟨thm1, thm2, ..., thmn⟩`) and calling it a "Grand Unified Theorem".
+> While useful as an engineering **Suite Bundle / Entrypoint**, mathematically it is merely a **parallel tuple**—the cards share no unified object and generate no new theorem beyond their individual sum.
+
+### Two Hard Structural Criteria for a True Grand Theorem
+
+A multi-card framework crosses the threshold from a "toolbox bundle" to a **True Grand Unified Theorem** only when it satisfies at least one (ideally both) of the following criteria:
+
+```mermaid
+flowchart LR
+    B["Suite Bundle\nA ∧ B ∧ C ∧ D\n(disjoint inputs, parallel tuple)"]
+    M1["True Grand Theorem Form I:\nMother-Structure → Corollaries\nOne abstract object & one mother theorem;\nprior cards become 1-line specializations"]
+    M2["True Grand Theorem Form II:\nEnd-to-End Chained Emergence\nOne shared input flows Card 1 → … → Card k,\nyielding a new theorem no single card can prove"]
+
+    B -- "Abstract Distillation" --> M1
+    B -- "End-to-End Chaining" --> M2
+```
+
+| Criterion | Conjunction Bundle (Suite Entrypoint) | Form I: Mother-Theorem $\to$ Corollaries | Form II: End-to-End Chained Emergence |
+| :--- | :--- | :--- | :--- |
+| **Input Coupling** | Mostly disjoint parameters per card | **One mother object** (e.g., a fibered weight space with projection $\pi$, involution $\sigma$, and $w = w_{\text{true}} + g + l$) | **One shared input** (same target $N$ and same decomposition $w_{\text{obs}} = w_{\text{true}} + g + l$) |
+| **Proof Topology** | Flat parallel: `⟨p₁, p₂, …, pₙ⟩` | Star radiation: prove once, instantiate each card as a corollary | Serial relay: output of Card $i$ feeds directly as input of Card $i+1$ |
+| **Mathematical Yield** | Zero emergent content (sum of parts) | Compresses proofs and exposes common structural DNA (unifying $E_p$, $E_{p^k}$, $R_{p^k}$, and autocorrelation) | **Emergent new theorem** (e.g., dual-error robust reflected parity/Goldbach survival surviving arbitrary $g \in \ker\mathcal{O}$) |
+| **Naming Discipline** | Must be labeled honestly as a `Suite Bundle` | Earns the title **Unified Master Theorem** | Earns the title **End-to-End Master Theorem** |
+
+> [!IMPORTANT]
+> **Honest Naming Discipline**: Until a multi-card suite has been refactored into either a **Mother-Structure $\to$ Corollaries** hierarchy or an **End-to-End Chained Theorem**, its top-level `∧` aggregator must be explicitly labeled a **Suite Bundle** rather than a Grand Unified Theorem. Honestly auditing where cards are still merely parallel is the exact catalyst that forces out the next-generation mother abstraction.

@@ -50,7 +50,7 @@ flowchart TD
 | **第三章** | **历史破局解剖：五个经典死结如何催生新理论** | Kummer 理想数、Selberg–陈景润筛法、Vaughan 双线性、Maynard 变分筛、Weil–Deligne 迹公式是如何被“逼”出来的？ | [中文](chapters/03-historical-autopsies.zh-CN.md) · [EN](chapters/03-historical-autopsies.md) |
 | **第四章** | **AI × 机器核验时代的开创引擎与工程架构** | 如何把前人的手工灵感升级为“不可信探索沙盒 + 零公理形式化内核”的五大自动化发现闭环？真实形式化作战总结出哪些工程纪律？ | [中文](chapters/04-ai-formal-genesis-engine.zh-CN.md) · [EN](chapters/04-ai-formal-genesis-engine.md) |
 | **第五章** | **实战攻坚手册：从零切入未解难题的标准作业闭环** | 面对一个全新猜想或理论瓶颈，第一步算什么、何时停手证障碍、按什么症状选破局机制、何时转入跨题普适化？ | [中文](chapters/05-operational-playbook.zh-CN.md) · [EN](chapters/05-operational-playbook.md) |
-| **第六章** | **理论大融合、多卡稳健化与双飞轮螺旋攻坚** | 如何把局部新工具熔炼为跨领域大定理，并通过“以理试万题”与“主目标碰壁 $\to$ 关联题养理 $\to$ 再撞”双飞轮逼出普适体系？ | [中文](chapters/06-grand-unification-and-stress-testing.zh-CN.md) · [EN](chapters/06-grand-unification-and-stress-testing.md) |
+| **第六章** | **理论大融合、双飞轮螺旋攻坚与真·大定理审计** | 如何把局部新工具熔炼为跨领域体系，经双飞轮逼出缺口，并严格区分“并行合取打包（Suite Bundle）”与“真正统一大定理（母定理推论化 / 端到端单链涌现）”？ | [中文](chapters/06-grand-unification-and-stress-testing.zh-CN.md) · [EN](chapters/06-grand-unification-and-stress-testing.md) |
 
 ---
 
@@ -72,7 +72,7 @@ flowchart TD
 本仓库提炼的方法论与 [`GX-Math`](https://github.com/GhostXia/GX-Math) 中的形式化研究主线互为表里：
 
 - **理论指导实践**：`GX-Genesis` 回答*“面对未解瓶颈，下一步该发明什么算子、构造什么反例、如何拆解接口、如何通过跨题压力测试锻造普适大定理”*；
-- **实践反哺理论**：在 [`GX-Math/parity-tools`](https://github.com/GhostXia/GX-Math/tree/main/parity-tools)（25 个零依赖纯 Lean 4.36.0 模块 + 多轮 CEGIS / 5 维 Maynard 瑞利商零公理证书编译器）与 [`GX-Math/unified`](https://github.com/GhostXia/GX-Math/tree/main/unified)（融合三大专题的六卡统一体系：动力可观测性、$Y=Z+G+L$ 双误差稳健分离、纯整数 Ramanujan 加性能量、$p$-进树方差、CRT 张量分解与卷积—自相关对偶）的实战检验中，不断反哺升级本仓库的发生学闭环。
+- **实践反哺理论**：在 [`GX-Math/parity-tools`](https://github.com/GhostXia/GX-Math/tree/main/parity-tools)（25 个零依赖纯 Lean 4.36.0 模块 + 多轮 CEGIS / 5 维 Maynard 瑞利商零公理证书编译器）与 [`GX-Math/unified`](https://github.com/GhostXia/GX-Math/tree/main/unified)（融合三大专题与 Mode-E1 奇偶螺旋攻坚的十卡、13 模块体系：动力可观测性、$Y=Z+G+L$ 双误差稳健、纯整数 Ramanujan 树—CRT 张量能量、卷积对偶、粗糙带状分离、反射能量与精确交叉项分解）的实战检验中，不断反哺升级本仓库的发生学闭环与反模式审计。
 
 ## 仓库结构约定
 
