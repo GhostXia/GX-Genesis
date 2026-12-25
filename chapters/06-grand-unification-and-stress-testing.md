@@ -191,3 +191,9 @@ flowchart LR
 
 > [!IMPORTANT]
 > **Honest Naming Discipline**: Until a multi-card suite has been refactored into either a **Mother-Structure $\to$ Corollaries** hierarchy or an **End-to-End Chained Theorem**, its top-level `∧` aggregator must be explicitly labeled a **Suite Bundle** rather than a Grand Unified Theorem. Honestly auditing where cards are still merely parallel is the exact catalyst that forces out the next-generation mother abstraction.
+
+### Additional Guardrail: Anti-Circular Premise Audit & Pre-Formalization Edge-Case Probing
+
+When building honest conditional interfaces (e.g., `S5Input → MainGoal`) or absorbing external mechanisms, two extra audit rules apply:
+1. **Anti-Circular Premise Audit**: Before admitting any candidate hypothesis into a conditional interface, verify that it does not silently reduce to an **equivalent restatement of the target** under the chosen cutoff (e.g., a seemingly geometric "retained-row positivity" condition that collapses to the exact target set). Any circular or mean-only candidate must be barred from the interface and sealed in a machine-checked **Refuted Boundaries Ledger** as a permanent tombstone.
+2. **Probe-Before-Absorb Edge-Case Discipline**: Even when an external mechanism looks airtight on paper (such as filtering triprimes via $(2 - \mathrm{bdc})(1 - \lambda)$ on rough windows), run a finite micro-lab sweep before writing a single line of Lean—live probing immediately caught prime-cube counterexamples $p^3 \in \{125, 1331, 4913, 6859\}$ where bare `bdc = 1` fails, forcing the upgrade to prime-power multiplicity `bandMult` and yielding a **stronger unconditional theorem requiring zero quartic bound**.
