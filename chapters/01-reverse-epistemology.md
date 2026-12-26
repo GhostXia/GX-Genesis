@@ -6,18 +6,18 @@ English · [简体中文](01-reverse-epistemology.zh-CN.md) · [Back to Overview
 
 ## 1.1 The Deductive Illusion: Dismantled Scaffolding
 
-Carl Friedrich Gauss famously refused to leave heuristic derivations in his published works, remarking that *"no self-respecting architect leaves the scaffolding standing after the building is completed."* Niels Henrik Abel countered sharply: *"Gauss is like the fox, who effaces his tracks in the sand with his tail."*
+A finished proof records the dependencies of each step. Establishing what first suggested that step to the author takes independent evidence such as drafts or correspondence.
 
-From Euclid's *Elements* to Bourbaki, modern mathematical exposition enforces an ironclad rule—**knowledge is presented in deductive order**:
+Mathematical texts often organize material in deductive order.
 
 $$\text{Axioms \& Definitions} \longrightarrow \text{Foundational Lemmas} \longrightarrow \text{Technical Propositions} \longrightarrow \text{Main Theorem} \longrightarrow \text{Corollaries}$$
 
-This format is near-optimal for **high-bandwidth verification** and **pedagogical compression**. Yet for a researcher seeking to **invent new proofs, forge new theoretical frameworks, or build new discovery tools**, mistaking the order of exposition for the order of thought creates two fatal illusions:
+This order helps readers check a proof. Treating it as a record of discovery invites two mistakes.
 
 1. **The Illusion of Prior Definitions**: believing pioneers first intuited an esoteric abstraction out of thin air (*ideals*, *sheaf cohomology*, *bilinear dispersion kernels*, *multidimensional smooth sieve weights*) and then effortlessly deduced the theorem.
 2. **The Illusion of Linear Inevitability**: perceiving a proof as a clean one-way chain, blind to the ten falsified dead ends behind it—and blind to **how those dead ends mathematically dictated the final definitions**.
 
-The first law of **Reverse Epistemology** is to invert the textbook pipeline: **in genuine mathematical creation, concrete computation precedes general conjecture, exact deadlocks precede structural tools, and core proofs precede final definitions.**
+We call the reconstruction of a possible route from a finished proof **reverse epistemology**. Try a concrete example, identify a failure and ask which definition would make a repair work. The actual sequence of discovery needs historical evidence.
 
 ---
 
@@ -38,7 +38,7 @@ Apply the strongest standard tools currently available directly against the targ
 - Pioneering work performs a **surgical autopsy on the point of collapse**:
   - Exactly which error term's exponent overwhelms the main term (e.g., an error stalled at $X^{1/2+\varepsilon}$ against a main term of $X^{1/2}$)?
   - Exactly which local prime or ideal-class branch escapes divisibility (e.g., mod-$8$ residues lock onto $\{1,5\}$, while even class-number cosets slip past naive descent)?
-  - Exactly which involution symmetry renders positive and negative instances indistinguishable (e.g., the Liouville parity flip $n \mapsto \lambda(n)$)?
+  - Can two weight distributions have identical observations and different targets? If the Liouville function $\lambda(n)$ labels parity, an involution exchanging the classes and preserving the observations still needs to be exhibited.
 
 ### Stage III: Counterexample Synthesis & Barrier Formalization
 This stage separates problem-solvers from theory-builders. When direct attack hits a wall, pioneers **reverse polarity and actively construct a "pseudo-object" that satisfies every hypothesis used by the proof attempt while violating the desired conclusion**.

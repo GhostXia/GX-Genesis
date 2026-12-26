@@ -22,10 +22,10 @@ An attempt to prove uniqueness, injectivity, surjectivity, or exact recoverabili
   $$\exists f^+, f^- \ge 0 \quad \text{such that} \quad f^+ - f^- \in \ker \mathcal{O} \quad \text{and} \quad T(f^+) > 0,\; T(f^-) = 0$$
   For recovery of the **value**, it suffices that $T(f^+)\ne T(f^-)$. Over rational data, exact elimination tests whether $t^\top$ is in the row span. A candidate new observable must distinguish this pair. Repeat the test after adding it, since other pairs may remain.
 - **Algebraic & Cohomological Template**:
-  - Failure of unique factorization (UFD) $\Longrightarrow$ define the ideal class group $\mathrm{Cl}(\mathcal{O}_K) = \mathcal{I}_K / \mathcal{P}_K$. Proving $p \nmid h_K$ (or exhausting a finite set of representative branches across cosets of $\mathrm{Cl}(\mathcal{O}_K)$) immediately restores infinite descent across a finite branch tree.
-  - Failure of local-to-global gluing $\Longrightarrow$ reify the obstruction as $H^1$ cohomology or the Tate–Shafarevich group $\amalg$, turning a qualitative gluing failure into finite abelian group arithmetic.
-- **Higher-Order Ascent · Infinite Ladders & Orthogonal Jump Operators**:
-  When reifying kernels exposes an **infinite strictly descending blindness ladder** inside the current operator class (such as $m$-free divisibility observables satisfying $\ker \mathcal{O}_{2\text{-free}} \supsetneq \ker \mathcal{O}_{3\text{-free}} \supsetneq \cdots$, forever confusing $p^{m-1}$ with $p^m$), stop patching linearly and switch operator degree—injecting a single bilinear convolution observable $\tau = \zeta * \zeta$ ($\tau(p^m) - \tau(p^{m-1}) = 1$) or an asymmetric quadratic moment $Q(v+e_i)-Q(v+e_j) = 2(v_i - v_j)$ to **jump the entire infinite hierarchy in a single step**.
+  - For a number field $K$, the ideal class group $\mathrm{Cl}(\mathcal O_K)=\mathcal I_K/\mathcal P_K$ is the group of nonzero fractional ideals modulo principal fractional ideals. If $p$ is prime, $p\nmid h_K$ and $\mathfrak a^p$ is principal, the order of $[\mathfrak a]$ divides both $p$ and $h_K$. Thus $\mathfrak a$ is principal. Units and strict decrease in a descent still need separate arguments.
+  - For an elliptic curve over a number field, the Tate–Shafarevich group records torsor classes that become trivial over every completion. Any use of finiteness needs a stated hypothesis or proof.
+- **From individual points to mixtures**
+  Over the positive integers, $m$-free moduli cannot distinguish $p^{m-1}$ from $p^m$, whereas the divisor count satisfies $\tau(p^m)-\tau(p^{m-1})=1$. In a weighted sum of $\tau$, differences at distinct coordinates can cancel. To recover a linear target, test the remaining kernel on the specified input domain. Chapter 6 gives a counterexample at $N=56$.
 
 ---
 
@@ -40,7 +40,7 @@ Use a convolution identity to isolate Type I sums and Type II bilinear sums. On 
 1. **Exact Ring Decomposition Template (Vaughan / Heath-Brown)**:
    In a commutative Dirichlet convolution ring $(\mathcal{A}, +, *)$ with identity $\delta$, using $\mu * \zeta = \delta$ and a truncated approximation $\mu_{\le U}$, expand for any order $k \ge 1$:
    $$(\delta - \zeta * \mu_{\le U})^{*k} = \sum_{j=0}^{k} (-1)^j \binom{k}{j} \zeta^{*j} * \mu_{\le U}^{*j}$$
-   Because the left-hand side vanishes identically for all $n < (U+1)^k$, this yields an **exact, remainder-free multilinear decomposition** below $(U+1)^k$.
+   Under Dirichlet convolution on positive integers, $\delta-\zeta*\mu_{\le U}$ vanishes for $n\le U$. A nonzero term on the left requires $k$ factors greater than $U$, hence $n\ge(U+1)^k$. This gives an exact expansion for $n\le X$ when $X<(U+1)^k$.
 2. **Bilinear Dispersion Template (Linnik / Cauchy–Schwarz)**:
    For a Type-II bilinear form $\mathcal{B}(\alpha, \beta) = \sum_{m \in M} \sum_{n \in N} \alpha_m \beta_n K(m, n)$, no matter how intractable $\alpha_m$ is (even encoding prime indicators), Cauchy–Schwarz factors $\alpha_m$ out into pure $\ell^2$ energy:
    $$\bigl|\mathcal{B}(\alpha, \beta)\bigr|^2 \le \left(\sum_{m \in M} |\alpha_m|^2\right) \sum_{n_1, n_2 \in N} \beta_{n_1}\overline{\beta_{n_2}} \underbrace{\sum_{m \in M} K(m, n_1)\overline{K(m, n_2)}}_{G(n_1, n_2)\text{: Gram inner product of smooth kernels}}$$

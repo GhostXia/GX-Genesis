@@ -4,30 +4,126 @@ English · [简体中文](06-grand-unification-and-stress-testing.zh-CN.md) · [
 
 ---
 
-Chapters 1 through 5 answered **how to crack a single open bottleneck and forge a first-generation tool**. Yet truly dominant mathematical theories—such as algebraic number theory, étale cohomology, or Arithmetic Tensor Geometry (ATG)—never remain single-problem devices; they mature into **universal theorem frameworks** governing an entire landscape of problems.
+Chapters 1–5 suggest tools for stalled proofs. This chapter tests their scope, starting with a failed generalization and then examining which hypotheses survive a change of problem.
 
-The examples come from [GX-Math @ aa7bfe4](https://github.com/GhostXia/GX-Math/tree/aa7bfe438c2306b303209de5e6019effa1007466). Its `parity-tools/` directory has 25 Lean modules and `unified/` has 41 modules spanning cards 1–35. We trace how the early ten-card suite grew and examine the limits of the later criteria.
+Section 6.1 reports a new test with commands and theorem names. The historical comparison of method cards in later sections uses [GX-Math @ aa7bfe4](https://github.com/GhostXia/GX-Math/tree/aa7bfe438c2306b303209de5e6019effa1007466). That snapshot contains 25 Lean modules in `parity-tools/` and 41 modules in `unified/` spanning cards 1–35.
 
 ---
 
-## 6.1 The Three-Stage Rocket: Late Counterexample $\to$ Infinite Hierarchy $\to$ Cross-Level Jump Operator
+## 6.1 A jump that cancels
 
-Live execution of Loops A and C (Chapter 4) revealed a recurring three-stage ascent from a single finite anomaly to an infinite structural theorem and its nonlinear resolution:
+**Correction.** This section previously inferred that one observable resolves arbitrary mixtures at every level from a unit gap on adjacent prime powers. The following inputs refute that inference.
 
-```mermaid
-flowchart LR
-    A["Stage 1 · Capture Late Counterexample\nMulti-round CEGIS catches N = 56:\nall squarefree moduli + all p² still admit an alias pair\n(0-axiom tombstone p2_blind_unrecoverable_N56)"]
-    B["Stage 2 · Distill Infinite Blindness Hierarchy\nRefuse ad-hoc patching; prove for all m ≥ 2:\nany m-free divisibility observable confuses p^(m-1) with p^m\nker O_(2-free) ⊋ ker O_(3-free) ⊋ …"]
-    C["Stage 3 · Orthogonal Jump Operator\nAbandon infinite linear patching;\ninject single bilinear τ = ζ * ζ & asymmetric 2nd moment\njumping the entire infinite hierarchy at once via τ(p^m) - τ(p^(m-1)) = 1"]
+Let $X_N=\{N-p:p<N,\ p\text{ prime}\}$ and allow arbitrary nonnegative weights $f$ on $X_N$. The observations and target are
 
-    A --> B --> C
-```
+$$
+O_d(f)=\sum_{x\in X_N,\ d\mid x}f(x),\qquad
+T(f)=\sum_{x\in X_N,\ x\text{ prime}}f(x).
+$$
 
-### Core Methodological Lessons
-1. **Promote Every Late Counterexample to a Parameterized Hierarchy**: When $p^2$ observables closed $N=60$ yet failed at $N=56$ until $3^3 = 27$ was injected, routine engineering would keep appending $p^3, p^4$ ad infinitum. Theory genesis immediately recognizes the underlying $m$-truncated $p$-adic valuation quotient and proves **the entire infinite strictly descending nullspace ladder** in one stroke.
-2. **Terminate Infinite Linear Ladders with Orthogonal Jump Operators**: Proving that linear observables require infinitely many levels to exhaust a blindness hierarchy is the clearest possible directive to **change the algebraic degree of the operator**. A single parameter-free bilinear convolution observable $\tau = \zeta * \zeta$ ($\tau(p^k) = k + 1$), paired with the asymmetric background quadratic-moment jump
-   $$Q(v + e_i) - Q(v + e_j) = 2(v_i - v_j),$$
-   pierces every level $m \ge 2$ of the linear hierarchy simultaneously with unit margin.
+The baseline matrix $A$ includes all squarefree moduli and prime squares $1\le d<N$. The cubefree modulus $45=3^2\cdot5$ lies outside this family. Write $\tau(x)$ for the number of positive divisors and $M_k(f)=\sum_x f(x)\tau(x)^k$. Each $M_k$ is linear in the weights.
+
+At $N=56$, put unit weight on the two complements in each row and zero elsewhere. All three inputs have identical $Af$.
+
+| Complements | $T$ | $M_1$ | $M_2$ | $O_{27}$ | $O_{45}$ |
+|---|---:|---:|---:|---:|---:|
+| $45,3$ | 1 | 8 | 40 | 0 | 1 |
+| $27,15$ | 0 | 8 | 32 | 1 | 0 |
+| $9,15$ | 0 | 7 | 25 | 0 | 0 |
+
+The first two inputs differ in $O_d$ only at $45$ and $27$, by $+1$ and $-1$ respectively. The two terms cancel in $M_1=\sum_{1\le d<N}O_d$. Adding $O_{27}$ separates the first two inputs but leaves the first and third indistinguishable. Adding $O_{45}$ gives an identity on all 16 coordinates,
+
+$$
+T=O_1-O_5-O_7-O_9-O_{11}-O_{17}-O_{39}+O_{45}.
+$$
+
+**What the original theorems establish.** For every prime $p$ and $m\ge2$, all $m$-free moduli fail to distinguish $p^{m-1}$ from $p^m$, while $\tau(p^m)-\tau(p^{m-1})=1$. The infinite strict hierarchy allows the input to grow with $m$. A fixed window has finite rank. The separate identity $Q(b+e_i)-Q(b+e_j)=2(b_i-b_j)$ concerns the sum of squares $Q$ and two unit increments on the same background $b$. Separation requires $b_i\ne b_j$.
+
+### Choosing the next row
+
+Write $e_x$ for the unit vector at $x$. Exact elimination gives $\operatorname{rank} A=14$. The following two independent vectors lie in the kernel and hence form a basis.
+
+$$
+u=e_9-e_{27},\qquad v=e_{45}+e_3-e_{15}-e_9.
+$$
+
+Record each row $r$ by its response $(r(u),r(v))$. The target has response $(0,1)$. Added rows recover the target exactly when their responses span a space containing $(0,1)$. Indeed, subtracting a suitable combination then leaves a row in the row space of $A$. If the test fails, a vector in the kernel annihilates all the added rows but has nonzero target. Its positive and negative parts rule out every decoder.
+
+| Row | $O_{27}$ | $O_{45}$ | $M_1$ | $M_2$ |
+|---|---|---|---|---|
+| Response | $(-1,0)$ | $(0,1)$ | $(-1,1)$ | $(-7,15)$ |
+
+Thus a single row works iff $r(9)=r(27)$ and $r(45)+r(3)\ne r(15)+r(9)$, where $r(x)=r(e_x)$. Every single positive integer moment fails the first condition. For instance the positive and negative parts of $15u+7v$ both give $M_2=352$, with targets $7$ and $0$. The two rows together work since $(M_2-7M_1)/8$ agrees with the target on the kernel.
+
+The search starts with **squarefree moduli alone** and first adds $9$. The old rule then chose the cheap separator $27$ and still needed $45$. The new rule checks for a one-row recovery first, giving $9,45$. When no single row suffices, it uses the original cost order to separate the current witness. This greedy rule gives no guarantee of multistep optimality.
+
+### Which moduli are indispensable?
+
+Allow arbitrary nonnegative weights on the full interval $1,\ldots,B$. For a target row $t$, let $c=t*\mu$ with $\mu$ the Möbius function. **A family of divisibility rows determines the target exactly iff it includes every modulus with $c(d)\ne0$.**
+
+Inversion gives $t(x)=\sum_{d\mid x}c(d)$, so the target is $\sum_{d\le B}c(d)O_d$. For necessity, take
+
+$$
+\delta_d=\sum_{x\mid d}\mu(d/x)e_x.
+$$
+
+For any $a$, $O_a(\delta_d)=\mathbf1_{a=d}$. The sum equals $\sum_{j\mid d/a}\mu(j)$ when $a\mid d$ and is empty otherwise. Thus $T(\delta_d)=c(d)$. Omitting a required $O_d$ makes the positive and negative parts of $\delta_d$ agree on every remaining observation.
+
+For the prime indicator, $c(d)=\sum_{p\mid d,\ p\text{ prime}}\mu(d/p)$. For squarefree $d>1$ all terms have the same sign. When exactly one prime occurs twice and all others once, only the term removing a copy of the repeated prime survives. All other coefficients vanish. Thus the universal additions to the baseline are exactly $p^2s\le B$ with $s>1$ squarefree and $p\nmid s$. All cubefree moduli suffice.
+
+**Necessity changes on a subset $X$.** With every other divisibility row available, $O_d$ is indispensable iff $c(d)\ne0$ and $\operatorname{supp}\delta_d\subseteq X$. Extend the weights by zero. Two inputs that may differ only in $O_d$ differ by a multiple of $\delta_d$, since the divisibility matrix is unit upper triangular. Several missing rows still require a joint test.
+
+- At $N=56$, $\delta_{45}=v$. Even all the other moduli together cannot replace $45$.
+- At $N=74$, $9\notin X_{74}$. The only single modulus that repairs the baseline is $27$, even though $c(27)=0$. This conclusion depends on the chosen baseline.
+- At $N=140$, both $\delta_{99}$ and $\delta_{117}$ have support inside the window. Both moduli are missing, so no single divisibility row suffices.
+
+### Retesting the two moments
+
+With the baseline and $M_1,M_2$ fixed, the first failing even window in the scan is $110$. Take
+
+$$
+f=e_3+7e_{27}+e_{63},\qquad g=4e_9+e_{21}+4e_{81}.
+$$
+
+Only $O_{27},O_{63},O_{81}$ separate them, all outside the baseline. Their first three moments agree at $(36,152,672)$, yet their targets are $1$ and $0$. Grouping the weight difference by divisor count explains the cancellation,
+
+$$
+\sum_x(f(x)-g(x))z^{\tau(x)}=z^2(1-z)^4.
+$$
+
+Applying $(z\,d/dz)^j$ and evaluating at $z=1$ gives zero for $0\le j\le3$ and a gap of $24$ for $j=4$.
+
+### From three moments to any fixed order
+
+For distinct primes $p,q$ and $K\ge3$, define signed weights
+
+$$
+w_i=(-1)^i\binom{K+1}{i}+\mathbf1_{i=2}-\mathbf1_{i=4},\qquad
+D=e_{p^2q}-e_{pq}+\sum_{i=0}^{K+1}w_i e_{p^{i+1}}.
+$$
+
+Squarefree rows depend only on prime support. The two mixed numbers cancel on those rows and the pure-power coefficients sum to zero. Among prime-square rows only $O_{p^2}$ could contribute, and it gives $1-w_0=0$. The sole weighted prime is $p$, with weight $1$. Since $\tau(p^{i+1})=i+2$, the two corrections to $w_i$ cancel the mixed contribution $z^6-z^4$, giving
+
+$$
+\sum_x D(x) z^{\tau(x)}=z^2(1-z)^{K+1}.
+$$
+
+The positive and negative parts of $D$ therefore agree on the baseline and first $K$ moments, with prime masses one and zero.
+
+- **Full intervals.** Taking $p=2,q=3$ gives a counterexample for every $B\ge2^{K+2}$. No fixed number of initial moments works on all full intervals.
+- **Actual windows.** Choosing $p=3,q=7,K=3$ recovers the example at $N=110$, since $w_4=0$. With $p=3,q=181,K=7$ and $N=8\,156\,260$, all 11 complements $3,9,\ldots,3^9,543,1629$ belong to $X_N$. In this order the coefficients of $D$ are $(1,-8,29,-56,69,-56,28,-8,1,-1,1)$. Both inputs have mass $129$. Their first seven moments agree and their eighth moments differ by $8! = 40320$. This was a targeted search with no minimality test.
+- **Remaining gap.** Fix $p=3,q=181$. Simultaneous primality of all $N-x$ for the coordinates $x$ of the construction would put the witness in $X_N$. For every $K$, the coordinates occupy only zero modulo $3$, at most 46 classes modulo $181$ since $3^{45}\equiv1\pmod{181}$, and miss zero modulo every other prime. The existence of an allowed residue for each prime separately does not establish simultaneous primality. We have not shown that such a window exists for every $K$.
+
+### Results on a fixed range
+
+The table counts even windows where exact recovery fails. Every column retains the baseline. The last two add the indicated moments jointly. The third moment was tested after the failure at $110$. The separate seven-moment witness is outside the table.
+
+| Even range | Windows | Baseline | Add $M_1$ | Add $M_2$ | Add first two | Add first three |
+|---|---:|---:|---:|---:|---:|---:|
+| $10$–$120$ | 56 | 13 | 9 | 8 | 1 | 1 |
+| $122$–$1000$ | 440 | 266 | 252 | 242 | 191 | 152 |
+
+**Reproduction and evidence.** Run `python -B parity-tools/tools/cegis_obs_loop.py --scan-moments` from GX-Math. Python counts windows by rational elimination and checks primality, divisibility rows and moments for the seven-moment witness. `CegisObsChainCerts.lean` checks the failures and repairs at $56$ and the three-moment counterexample at $110$. In `MobiusInversion.lean`, `divisibility_recovery_iff` proves the full-interval criterion for integer targets and nonnegative integer weights. The prime coefficient classification, subset corollary and construction for arbitrary orders are proved in this section. Positivity for a particular sequence requires a separate lower bound.
 
 ---
 
@@ -43,7 +139,7 @@ In `GX-Math`, three independently developed pillars turned out to share an exact
 | **Divisibility Dynamics (`divisor-dynamics`)** | Orbits $x_{t+1} = \operatorname{lcm}(x_t, D(x_t))$; terminal bound $v_p \le m-1$ | Combinatorial step bounds only | Terminal multiplicity $v_p \le m-1$ is `IsMFree m`; divisor collisions are $m$-truncated aliases |
 | **Parity-Barrier Toolkit (`parity-tools`)** | `SameMTruncVal m` ladder & bilinear jump $\tau = \zeta * \zeta$ | Static integer pairs only; no dynamical orbits | `SameMTruncVal m` is an exact congruence invariant under $\operatorname{lcm}$ transitions |
 
-Welding all three pillars inside a single zero-dependency kernel module immediately produced unified theorems unstatable within any single pillar:
+These three examples suggest two distinct conclusions.
 1. **Full-Orbit Dynamical Aliasing Invariance**: Every powerful number $n > 1$ and its squarefree radical $\mathrm{rad}(n)$ generate **identical rule outputs $D(x_t) = D(y_t)$ across all steps $t \ge 0$** under *every* squarefree-observable dynamical rule $D$;
 2. **Bilinear Separation & Unified Orbit-Growth Lock**: The single bilinear observable $\tau = \zeta * \zeta$ strictly separates every powerful number from its radical ($\tau(\mathrm{rad}(n)) < \tau(n)$) while growing monotonically along every strict divisibility chain—locking **orbit length $k$, multiplicity cap $m-1$, and distinct prime factor count $\omega(x_k)$** into one universal inequality:
    $$\tau(x_0) + k \le \tau(x_k) \le m^{\omega(x_k)}.$$
@@ -106,7 +202,7 @@ flowchart TD
 | **Round 3** | `p1095` (shifted progression $X + L\cdot[0,R)$) & `p291` / `p1055` | ① Target set is an additive convolution $u *_Q v$, not a pure tensor; ② Card 1 covered only bottom truncation and ascending chains, missing top-$v_p$ collapse and descending shifts | **Card 6 (`ConvolutionAutocorrelation`)**: Pure-`Int` **convolution–autocorrelation Plancherel duality** $\sum (u *_Q v)^2 = \sum_h \mathrm{auto}(u,h)\mathrm{auto}(v,h)$, **AP Fejér pairing**, and CRT autocorrelation multiplicativity (independently converging onto the exact upstream proof skeleton!); plus exact specification of dual **Card 7** |
 
 > [!IMPORTANT]
-> **The Convergence Criterion for Canonical Theory**: When a new card derived purely from first principles to patch a gap in your unified framework (such as Card 6's Fejér autocorrelation pairing and CRT multiplicativity) independently reproduces the exact structural decomposition discovered separately on a frontier benchmark problem, your theory has locked onto **canonical mathematical reality**.
+> **Testing reuse.** Similar decompositions suggest a shared lemma. Record the variables, hypotheses and conclusions, then test examples that played no part in designing the lemma. Report failures and extra assumptions. Retrospective similarity alone gives no evidence of predictive accuracy.
 
 ---
 

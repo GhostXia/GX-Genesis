@@ -22,10 +22,10 @@
   $$\exists f^+, f^- \ge 0 \quad \text{使得} \quad f^+ - f^- \in \ker \mathcal{O} \quad \text{且} \quad T(f^+) > 0,\; T(f^-) = 0$$
   若只需否定**数值恢复**，$T(f^+)\ne T(f^-)$ 即可。对有理数据，用精确消元检验 $t^\top$ 是否属于观测矩阵的行空间。候选新观测需区分这对输入，加入后仍要复查其他别名。
 - **代数/上同调形式**：
-  - 唯一分解整环（UFD）失效 $\Longrightarrow$ 定义主理想整环对主理想子群的商：理想类群 $\mathrm{Cl}(\mathcal{O}_K) = \mathcal{I}_K / \mathcal{P}_K$。只要证出类数 $h_K$ 不被指数 $p$ 整除（或用有限代表元覆盖商群的每个陪集分支），原本断裂的下降法立刻在有限分支树上恢复闭环！
-  - 局部解拼不成全局解 $\Longrightarrow$ 定义 Tate–Shafarevich 群 $\amalg$ 或上同调群 $H^1$，将“拼不起来”转化为有限交换群的阶与配对计算。
-- **高阶演化 · 无限阶梯识别与正交跨阶跳跃算子（Infinite Hierarchy $\to$ Orthogonal Jump Operator）**：
-  当实体化零空间后发现同维度的修补会陷入**无限严格递降阶梯**（例如全体 $m$-无幂整除观测满足 $\ker \mathcal{O}_{2\text{-free}} \supsetneq \ker \mathcal{O}_{3\text{-free}} \supsetneq \cdots$，每一层都永远漏掉 $(p^{m-1}, p^m)$）时，不要在原线性空间里无穷追赶，而应直接切换算子代数阶数——例如注入单一双线性卷积 $\tau = \zeta * \zeta$（满足 $\tau(p^m) - \tau(p^{m-1}) = 1$）或非对称背景二次矩 $Q(v+e_i)-Q(v+e_j) = 2(v_i - v_j)$，**用单一正交算子一步跨越整条无限阶梯**。
+  - 对数域 $K$，理想类群 $\mathrm{Cl}(\mathcal O_K)=\mathcal I_K/\mathcal P_K$ 是非零分式理想群对主分式理想子群的商。若素数 $p\nmid h_K$ 且 $\mathfrak a^p$ 为主理想，类 $[\mathfrak a]$ 的阶同时整除 $p$ 和 $h_K$，故 $\mathfrak a$ 为主理想。下降法中的单位和严格递减条件仍需处理。
+  - 对数域上的椭圆曲线，Tate–Shafarevich 群记录在每个完备化上都平凡的扭子类。若论证需要群的有限性，须说明所用假设或另给证明。
+- **从单点检验到混合输入**
+  在全体正整数上，$m$-无幂模无法区分 $p^{m-1}$ 与 $p^m$，而约数个数满足 $\tau(p^m)-\tau(p^{m-1})=1$。把 $\tau$ 加权求和时，不同坐标的差可以抵消。要恢复线性目标，须在给定输入域检验新增观测后剩下的零空间。第六章给出 $N=56$ 的反例。
 
 ---
 
@@ -40,7 +40,7 @@
 1. **环上精确分解模板（Vaughan / Heath-Brown 型）**：
    在具有单位元 $\delta$ 的卷积交换环 $(\mathcal{A}, +, *)$ 中，利用 $\mu * \zeta = \delta$ 及截断函数 $\mu_{\le U}$，对任意阶 $k \ge 1$ 构造精确恒等式：
    $$(\delta - \zeta * \mu_{\le U})^{*k} = \sum_{j=0}^{k} (-1)^j \binom{k}{j} \zeta^{*j} * \mu_{\le U}^{*j}$$
-   由于当 $n < (U+1)^k$ 时左侧支集恒为零，直接导出目标算术函数在 $n \le X$ 上的**零余项精确多线性展开**。
+   在正整数的 Dirichlet 卷积下，$\delta-\zeta*\mu_{\le U}$ 在 $n\le U$ 时为零。左侧的 $k$ 个非零因子要求 $n\ge(U+1)^k$，故当 $X<(U+1)^k$ 时，在 $n\le X$ 上得到无余项展开。
 2. **双线性色散消元模板（Linnik Dispersion / Cauchy–Schwarz）**：
    对于拆出的双线性形式 $\mathcal{B}(\alpha, \beta) = \sum_{m \in M} \sum_{n \in N} \alpha_m \beta_n K(m, n)$，无论系数 $\alpha_m$ 多么神秘（哪怕包含未解的素数分布信息），Cauchy–Schwarz 直接将其剥离为纯 $\ell^2$ 能量：
    $$\bigl|\mathcal{B}(\alpha, \beta)\bigr|^2 \le \left(\sum_{m \in M} |\alpha_m|^2\right) \sum_{n_1, n_2 \in N} \beta_{n_1}\overline{\beta_{n_2}} \underbrace{\sum_{m \in M} K(m, n_1)\overline{K(m, n_2)}}_{G(n_1, n_2)\text{：平滑核的 Gram 内积}}$$

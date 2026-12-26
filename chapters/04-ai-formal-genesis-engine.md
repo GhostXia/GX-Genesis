@@ -54,14 +54,14 @@ Operationalizing the six generative mechanisms of Chapter 2 yields five concrete
 
 ### Loop A: CEGIS Barrier-to-Observable Expansion Engine (Mechanisms I & IV)
 
-Historically, researchers often spent months pushing estimates inside a model secretly locked by parity or local congruence aliasing. **Counterexample-Guided Inductive Synthesis (CEGIS)** compresses that cycle to minutes:
+**Counterexample-guided inductive synthesis (CEGIS)** alternates between candidates and counterexamples in a fixed finite model. Separate three questions before running the search.
 
 1. **Fix the model.** Record the scale $N$, admissible inputs, a rational observation matrix $A$, and the target $T(f)=t^\top f$ with $t\ge0$.
 2. **Recovering the value.** On the full nonnegative cone, exact RREF either gives $A^\top y=t$, so $T(f)=y^\top Af$, or a vector $v\in\ker A$ with $t^\top v\ne0$. Its positive and negative parts have equal observations and unequal values. Additional input constraints must hold for both parts.
 3. **Testing positivity.** To disprove a decoder for $T>0$, find two admissible inputs with equal observations, one with positive target and one with zero target. On a cone, scale both so the positive value is $1$ and solve the resulting feasibility problem. A new row that separates this pair must still be tested on the remaining pairs.
 4. **Certifying a strict lower bound.** For fixed feasible $Af=b,\ f\ge0$, check $A^\top y\le t$ and $b^\top y>0$. With $A=I_2$, $T(f)=f_1$ and $b=(0,1)$, recovery is unique and the target is zero. Absence of aliases alone gives no strict lower bound.
 
-In GX-Math at $N=56$, Python finds two separating moduli below $56$ for the displayed pair, $27$ and $45$. Lean checks non-recovery on the supplied rows. At $N=60$ it checks a linear combination of rows, leaving the sign of the recovered value open.
+At $N=56$, exactly two moduli $1\le d<56$ separate the selected pair, $27$ and $45$. Chapter 6 shows that adding $45$ recovers the target, while adding $27$ leaves a counterexample. At $N=60$ the Lean certificate checks a linear combination of rows. The sign of the recovered value remains a separate question.
 
 ### Loop B: Multidimensional Variational Kernel & Identity Synthesizer (Mechanisms II & III)
 

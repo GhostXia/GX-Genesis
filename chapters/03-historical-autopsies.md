@@ -4,7 +4,7 @@ English · [简体中文](03-historical-autopsies.zh-CN.md) · [Prev: Six Genera
 
 ---
 
-To ground methodology in hard mathematical reality, this chapter performs technical autopsies on **five landmark breakthroughs** across two centuries of number theory and arithmetic geometry. Every case is dissected along the same generative slice: **Target Problem $\to$ Naive Route & Exact Deadlock $\to$ Pivotal Strike $\to$ Distilled Theory & Toolkit**.
+We compare five cases by target, obstruction, key change and reusable tool. These are retrospective reconstructions of known proofs. Chapter 6 illustrates how to test a proposed choice across new windows once the observations have been fixed.
 
 ---
 
@@ -37,12 +37,12 @@ Attack Goldbach's Conjecture ($N = p_1 + p_2$) and Twin Primes via sieve methods
 
 ### 2. Naive Route & Exact Deadlock
 - **Deadlock A (Inclusion-Exclusion Sign Explosion)**: The Eratosthenes–Legendre sieve expands $\sum_{d \mid P(z)} \mu(d) \lfloor X/d \rfloor$ directly, spawning $2^{\pi(z)}$ remainder terms that drown the main term even at tiny sifting levels $z = X^\varepsilon$. Brun (1919) salvaged sieving via odd/even combinatorial truncations (proving $9+9$), at the cost of intricate recursion trees and severe exponent losses.
-- **Deadlock B (The Parity Barrier)**: In 1949, Selberg constructed explicit parity-flipped weight distributions proving that **no general sieve relying solely on linear modular density data modulo $d \le D$ can ever yield a positive lower bound for primes ($P_1$)**, because sequences supported purely on even-factor integers project identically onto every linear congruence observable.
+- **Deadlock B (the parity barrier).** State the admissible sequences, modulus range, density approximations and error budget. In a finite model, if two admissible weights meet the same data but give positive and zero prime mass respectively, those data cannot imply a strict positive lower bound. Chapter 6 also exhibits divisibility data that recover prime mass exactly.
 
 ### 3. Pivotal Strike (Mechanism III + Mechanism I + Mechanism V + Mechanism IV)
 Two generations bypassed this seemingly impenetrable wall via a four-stage relay:
-1. **Selberg's $\Lambda^2$ Quadratic Relaxation (Mechanism III)**: Replacing $\mathbf{1}_{(n,P)=1}$ by $\left(\sum_{d \mid n} \lambda_d\right)^2$ collapsed upper-bound sieving into an exact positive-definite quadratic minimization.
-2. **Strategic Retreat out of the Barrier Nullspace (Mechanism I $\to$ Mechanism V)**: Because the barrier theorem proved $P_1$ lies inside the parity involution's blind spot, relaxing the target half a step to $P_2$ ($\Omega(m) \le 2$, spanning both odd and even factor counts) stepped cleanly outside the pure parity nullspace.
+1. **Selberg quadratic weights (Mechanism III).** Take real weights supported on divisors of $P$, with $\lambda_1=1$. If $(n,P)=1$ then $\sum_{d\mid n}\lambda_d=1$. Otherwise its square is nonnegative. Thus $\mathbf{1}_{(n,P)=1}\le(\sum_{d\mid n}\lambda_d)^2$, and summing yields a quadratic form to optimize.
+2. **Relaxing the target (Mechanisms I and V).** Admitting $m>1$ with $\Omega(m)\le2$ allows both parities of the prime factor count. One still needs weights and remainder estimates that give a suitable lower bound.
 3. **Chen's Linear Weight Switch (Mechanism V)**: Direct lower-bound sieving for $N - p \in P_2$ still fell slightly short of positivity. Chen introduced the asymmetric inequality switch $1 - \frac{1}{2}\sum_{p_1} - \frac{1}{2}\mathbf{1}_{p_1 p_2 p_3}$, **flipping the parity-blind obstruction $N - p = p_1 p_2 p_3$ from a lower-bound sieve liability into an upper-bound bilinear counting problem**.
 4. **Bombieri–Vinogradov & Large Sieve Gram Duality (Mechanism IV)**: Controlling prime distribution in arithmetic progressions on average up to level $\theta = 1/2$ via Large Sieve Schur–Gram duality crushed the switched triple-prime bilinear sum, securing a strict positive margin ($6931 > 2100 + 1132$).
 
@@ -122,7 +122,7 @@ Created **modern arithmetic algebraic geometry, Deligne's Theory of Weights, and
 | **Kummer (1847)** | Element-level UFD fails in $\mathbb{Z}[\zeta_{23}]$ | Mechanism I (kernel/quotient reification) + Mechanism VI (axiomatic valuations) | Ideals, ideal class groups, algebraic number theory |
 | **Selberg–Chen (1947–1973)** | Sign explosion + parity involution blind spot | Mechanism III ($\Lambda^2$ relaxation) + Mechanism V (weight switch) + Mechanism IV (Large Sieve dual) | Modern sieve theory, Switching Principle, Large Sieve duality |
 | **Vaughan–Heath-Brown (1977–1982)** | Uncontrolled oscillation of $\Lambda(n)$ on minor arcs | Mechanism II (exact ring convolution identity + Cauchy–Schwarz dispersion) | Type-I / Type-II bilinear analytic number theory |
-| **Maynard–Tao (2013)** | 1D Rayleigh supremum frozen at $4$, stuck at $\theta = 1/2$ | Mechanism III (lifting variational domain from 1D to $k$-D simplex $\Delta_k$) | Multidimensional variational sieves & prime clusters |
+| **Maynard–Tao (2013)** | Guaranteeing two prime hits requires a weighted average strictly above one | Mechanism III (lifting sieve weights to the $k$-dimensional simplex $\Delta_k$) | Multidimensional variational sieves and prime clusters |
 | **Grothendieck–Deligne (1960–1974)** | Higher-dimensional sums lack pointwise cancellation & suffer constant $C$ | Mechanism IV (trace dictionary) + Mechanism I (monodromy) + Mechanism VI (tensor amplification) | Étale weight theory & geometric trace methods |
 
 ---

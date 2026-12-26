@@ -62,7 +62,7 @@ Match the exact deadlock symptom exposed in Phase 2 against the prescriptive mat
 
 | Observed Deadlock Symptom | Futile Move to Avoid | Mechanism to Inject | Concrete Prescription |
 | :--- | :--- | :--- | :--- |
-| **Symptom G**: Each new observable closes one scale, but a late counterexample reappears at the next ($p^2 \to p^3 \to \cdots$) | Appending prime powers to the observable pool one level at a time | **Mechanism I (Ladder Axiomatization) + Orthogonal Jump Operator** | Prove the entire infinite blindness ladder first, then change operator degree: one bilinear convolution $\tau = \zeta * \zeta$ or asymmetric quadratic moment jumps every level |
+| **Symptom G**　A new observation separates one pair but other aliases remain | Inferring recovery on mixtures from a gap on adjacent prime powers | **Mechanism I (Ablation Expansion)** | Restrict the target and candidate rows to the current kernel. Test candidates that recover the target in one step first. Keep failed cases for regression tests |
 | **Symptom H**: The zero-noise theorem is elegant, but real data carries arbitrarily large modular-balanced noise | Bounding noise termwise in absolute value | **Dual-Error Decomposition $Y = Z + G + L$** | Choose a dual witness or energy functional orthogonal to the blind-spot kernel so $G$ vanishes exactly; bound only the small energy error $L$ via Cauchy–Schwarz |
 | **Symptom I**: Signed sums are orders of magnitude smaller than triangle-inequality bounds | Importing complex-analysis libraries for Fourier expansion | **Mechanism IV (Complex-Free Integer Spectral Duality)** | Expand Ramanujan sums via Kluyver–Möbius, rewrite collision sums as residue-class $L^2$ squares, and read off nonnegativity directly |
 | **Symptom J**: The theorem holds for prime moduli, but the problem needs prime-power or composite moduli | Re-proving per modulus | **$p$-adic Tree Variance + CRT Tensor Factorization** | Generalize to all $p^k$, then glue via coprime multiplicativity $E_{q_1 q_2}(w_1 \otimes w_2) = E_{q_1}(w_1)E_{q_2}(w_2)$ |
@@ -112,7 +112,7 @@ Before committing weeks to any new proof attempt, theoretical abstraction, or fo
 2. **Near-Miss Audit**: Do I hold an explicit small-scale ledger of trivial solutions and near-misses, and does my proposed argument invoke the exact constraint that excludes those near-misses?
 3. **Explicit Observables**: Exactly which observables $\mathcal{O}$ does my approach read, and which structural correlations has it discarded?
 4. **Scope of the test.** Which assumptions and scales did the alias or feasibility search actually cover?
-5. **Targeted Symmetry-Breaking**: If an alias pair $(f^+, f^-)$ exists, does my newly proposed operator take provably distinct values on $f^+$ and $f^-$?
+5. **Check remaining aliases.** Does the new observation separate the known pair? For exact recovery of a linear target on the full nonnegative cone, is the augmented kernel contained in the target kernel?
 6. **Algebra Before Analysis**: Before applying analytic approximations, have I exhausted exact ring convolution identities to separate smooth Type-I terms from bilinear Type-II terms losslessly?
 7. **Dimensional Freedom**: If stalled just below a threshold by an $O(1)$ factor, is the analytic input truly insufficient, or is my variational test function trapped on a 1D submanifold?
 8. **Cleared-Denominator Zero Trust**: Are all numerically discovered weights and dual multipliers converted into exact cleared-denominator integer witnesses for the kernel?

@@ -4,14 +4,14 @@ English · [简体中文](README.zh-CN.md)
 
 ## Overview
 
-**`GX-Genesis`** is a methodological monograph repository on **how mathematical proofs are genuinely discovered, how new theoretical frameworks are forged from concrete deadlocks, and how formal discovery tools are engineered**.
+**`GX-Genesis`** studies how a stalled proof can suggest definitions, counterexamples and tests for candidate methods.
 
-Textbooks and published papers are written strictly in **deductive order** (`Axioms / Definitions → Lemmas → Main Theorem → Corollaries`). While deduction maximizes verification bandwidth, it systematically erases the scaffolding of invention—creating the illusion that new theories spring from opaque genius rather than traceable structural evolution.
+Textbooks and papers often present definitions, lemmas, theorems and corollaries in deductive order. This helps readers verify a proof but can hide preliminary computations and abandoned approaches.
 
-This repository reconstructs the **Reverse Epistemology** of mathematical breakthroughs, distills **Six Generative Mechanisms** recurring across number theory, sieve methods, algebra, and arithmetic geometry, and translates them into **automated, kernel-verified discovery architectures for the AI × Lean 4 era**.
+We examine six research strategies from number theory, sieve methods, algebra and arithmetic geometry. Each needs a specific domain, target and failure condition. Selected examples come with Lean 4 certificates.
 
 > [!IMPORTANT]
-> **Core Thesis**: Genuinely new definitions and theories rarely precede proofs. Nearly all enduring abstractions are **Proof-Generated Concepts**—born when direct calculation hits a precise deadlock, shaped by formalizing the deadlock's nullspace as a barrier theorem, unlocked by a local symmetry-breaking deformation, and finally distilled into the minimal axioms required to make that deformation legal.
+> **Working hypothesis**　Stating an obstruction precisely can help us choose the next observation to test. The historical examples are retrospective interpretations. Chapter 6 compares successful and failed candidates on the same inputs and shows how to falsify a plausible generalization.
 
 ---
 
@@ -31,7 +31,7 @@ flowchart TD
     A --> B
     B --> C
     C -- "Exact alias pair exists (unbreakable under current observables)" --> C1
-    C1 -- "Expand observable space / inject jump operator" --> D
+    C1 -- "Expand observations and retest target recovery" --> D
     C -- "No witness found in this test. Check lower bounds separately" --> D
     D --> E
     E --> F
@@ -50,7 +50,7 @@ flowchart TD
 | **Chapter 3** | **Historical Autopsies: How Five Classic Deadlocks Birthed New Theories** | How were Kummer's ideals, Selberg–Chen sieves, Vaughan's bilinear method, Maynard's variational weights, and Weil–Deligne trace methods forced into existence? | [EN](chapters/03-historical-autopsies.md) · [中文](chapters/03-historical-autopsies.zh-CN.md) |
 | **Chapter 4** | **Theory Genesis in the Era of AI & Kernel Verification** | How do we upgrade human intuition into five closed-loop discovery engines pairing an untrusted exploratory sandbox with a formal kernel and dependency reports, and what engineering discipline did live combat teach? | [EN](chapters/04-ai-formal-genesis-engine.md) · [中文](chapters/04-ai-formal-genesis-engine.zh-CN.md) |
 | **Chapter 5** | **Operational Playbook: Attacking an Open Conjecture from Zero** | Faced with a brand-new problem, what do we compute on Day 1, when do we pivot to proving a barrier, how do symptoms map to mechanisms, and when do we move to cross-problem universalization? | [EN](chapters/05-operational-playbook.md) · [中文](chapters/05-operational-playbook.zh-CN.md) |
-| **Chapter 6** | **Cross-Pillar Unification, Dual-Flywheel Spiral Siege & True Grand Theorem Audit** | How do local tools mature into universal frameworks via dual flywheels, and how do we rigorously distinguish a "Conjunction Bundle" from a True Grand Unified Theorem (Mother-Structure $\to$ Corollaries / End-to-End Chained Emergence)? | [EN](chapters/06-grand-unification-and-stress-testing.md) · [中文](chapters/06-grand-unification-and-stress-testing.zh-CN.md) |
+| **Chapter 6** | **Mixtures, reuse and unified theorems** | Why does $45$ work at $N=56$, why does $27$ work at $N=74$, and why do the first three moments fail together at $N=110$? Which hypotheses survive a change of problem? | [EN](chapters/06-grand-unification-and-stress-testing.md) · [中文](chapters/06-grand-unification-and-stress-testing.zh-CN.md) |
 
 ---
 
@@ -59,7 +59,7 @@ flowchart TD
 | Mechanism | Triggering Symptom (Deadlock Shape) | Pivotal Structural Move | Historical Archetype | Modern Formal / Engineering Realization |
 | :--- | :--- | :--- | :--- | :--- |
 | **I. Obstruction-to-Structure** | Failure of uniqueness, injectivity, or recoverability | Reify the map's kernel $\ker \Phi$ or cokernel as a first-class invariant rather than discarding it | Kummer's ideal class group; Selberg's parity counterexample | Exact RREF alias-kernel extraction $\ker \mathcal{O}$ & unrecoverability theorems |
-| **II. Exact Decomposition & Bilinear Dispersion** | Violent single-variable oscillation; direct summation error explodes | Split via exact ring convolution identities into Type-I + Type-II; apply Cauchy–Schwarz to erase unknown coefficients | Vinogradov $\to$ Vaughan $\to$ Heath-Brown; Linnik dispersion | Abstract convolution-ring truncation + bilinear diagonal/off-diagonal Gram engines |
+| **II. Exact Decomposition & Bilinear Dispersion** | Violent single-variable oscillation; direct summation error explodes | Split via exact ring convolution identities into Type-I + Type-II; bound one coefficient family by its norm using Cauchy–Schwarz | Vinogradov $\to$ Vaughan $\to$ Heath-Brown; Linnik dispersion | Abstract convolution-ring truncation + bilinear diagonal/off-diagonal Gram engines |
 | **III. Variational Relaxation & Lifting** | Hard indicator functions lock up, missing the target threshold by an $O(1)$ factor | Envelope discrete indicators with parameterized quadratic/multidimensional kernels; optimize Rayleigh quotients or LP/SDPs | Selberg $\Lambda^2$-sieve; Maynard–Tao multidimensional sieve | Offline LP/SDP/eigenvalue synthesis $\to$ cleared-denominator integer kernel certificates |
 | **IV. Duality Flip & Cross-Domain Dictionary** | Apparent global conspiracy or intractable pointwise behavior in primal space | Flip to spectral/dual space via Fourier/Mellin, Schur–Gram transpose, Farkas duality, or function-field geometry | Hardy–Littlewood circle method; Large Sieve; Weil–Deligne $\mathbb{F}_q[T]$ analogy | Schur–Gram dual bounds, Farkas cone barrier certificates, dual-domain exponent trackers |
 | **V. Strategic Shift & Asymmetric Switching** | Target protected by an exact involution symmetry (e.g., parity flip $T^2=\mathrm{id}$) | Relax target by half a step; use linear weight switches or scale-asymmetric coupling to route bad terms into bilinear control | Chen's $1+2$ switching principle; Friedlander–Iwaniec asymmetric sieve | Branch-switching identities + cleared-denominator positive-margin verifiers |
@@ -71,7 +71,7 @@ flowchart TD
 
 The methodology codified here operates in direct tandem with ongoing formalizations in [`GX-Math`](https://github.com/GhostXia/GX-Math):
 
-- **Methodology guides formal attack**: `GX-Genesis` governs *which counterexamples to synthesize, which symmetry-breaking operators to test, how to factor clean proof interfaces, and how to stress-test emerging theories across frontier problems*;
+- **From method to test.** `GX-Genesis` proposes candidate operators, specifies what would refute them and records the input domain and target for each test.
 - **Worked examples.** [parity-tools](https://github.com/GhostXia/GX-Math/tree/main/parity-tools) has 25 Lean modules including CEGIS row identities and Maynard matrix certificates. [unified](https://github.com/GhostXia/GX-Math/tree/main/unified) covers arithmetic observability and prime-pair criteria. Chapter 6 compares their hypotheses, examples and counterexamples.
 
 ## Repository Conventions

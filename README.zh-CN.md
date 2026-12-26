@@ -4,14 +4,14 @@
 
 ## 概述
 
-**`GX-Genesis`** 是一部关于**如何从零发现数学证明、构建全新理论体系与设计形式化开创工具**的方法论专著仓库。
+**`GX-Genesis`** 记录如何从证明中的障碍提出新定义，构造反例，并用形式化工具检验候选方法。
 
-教科书与正式论文一律按照**演绎顺序**（`公理 / 定义 → 引理 → 主定理 → 推论`）书写。这种叙事方式极大地压缩了验证成本，却彻底抹去了发现者真实的脚手架——让人误以为新理论源于凭空直觉，而非有迹可循的结构演化。
+教科书和论文通常按定义、引理、定理、推论的顺序组织材料。这个顺序方便核查证明，却可能略去早期试算和被放弃的路线。
 
-本仓库系统还原前人破局的**逆向发生学（Reverse Epistemology）**，提炼数学史上跨越数论、筛法、代数与算术几何的**六大核心发生机制**，并将其转化为 **AI × 机器核验（Lean 4）时代可工程化落地的自动发现与形式化闭环架构**。
+本书从数论、筛法、代数与算术几何中提炼六种研究思路。每种思路都要落到具体的输入、目标和失败条件上。部分算例配有 Lean 4 证书。
 
 > [!IMPORTANT]
-> **核心命题**：真正的新定义与新理论极少先于证明诞生；它们几乎都是**“证明驱动的概念（Proof-Generated Concepts）”**——先在具体算例和正面强攻中撞上精确死结，再通过刻画死结的零空间（障碍定理）逼出局部破缺变形，最后将使变形合法的最小条件蒸馏为新公理与新工具。
+> **工作假设**　把一次失败写成可检验的障碍，有助于筛选下一步要试的观测量。历史案例提供回顾性的解释。第六章用同一组输入比较成功和失败的候选，展示怎样推翻一个看似自然的推广。
 
 ---
 
@@ -31,7 +31,7 @@ flowchart TD
     A --> B
     B --> C
     C -- "存在精确别名对 (当前观测集不可破)" --> C1
-    C1 -- "扩张可观测空间 / 注入跨阶跳跃算子" --> D
+    C1 -- "扩展观测集并复查目标是否可恢复" --> D
     C -- "当前测试未发现障碍，另验正下界" --> D
     D --> E
     E --> F
@@ -50,7 +50,7 @@ flowchart TD
 | **第三章** | **历史破局解剖：五个经典死结如何催生新理论** | Kummer 理想数、Selberg–陈景润筛法、Vaughan 双线性、Maynard 变分筛、Weil–Deligne 迹公式是如何被“逼”出来的？ | [中文](chapters/03-historical-autopsies.zh-CN.md) · [EN](chapters/03-historical-autopsies.md) |
 | **第四章** | **AI × 机器核验时代的开创引擎与工程架构** | 如何把前人的手工灵感升级为“不可信探索沙盒 + 形式化内核与公理报告”的五大自动化发现闭环？真实形式化作战总结出哪些工程纪律？ | [中文](chapters/04-ai-formal-genesis-engine.zh-CN.md) · [EN](chapters/04-ai-formal-genesis-engine.md) |
 | **第五章** | **实战攻坚手册：从零切入未解难题的标准作业闭环** | 面对一个全新猜想或理论瓶颈，第一步算什么、何时停手证障碍、按什么症状选破局机制、何时转入跨题普适化？ | [中文](chapters/05-operational-playbook.zh-CN.md) · [EN](chapters/05-operational-playbook.md) |
-| **第六章** | **理论大融合、双飞轮螺旋攻坚与真·大定理审计** | 如何把局部新工具熔炼为跨领域体系，经双飞轮逼出缺口，并严格区分“并行合取打包（Suite Bundle）”与“真正统一大定理（母定理推论化 / 端到端单链涌现）”？ | [中文](chapters/06-grand-unification-and-stress-testing.zh-CN.md) · [EN](chapters/06-grand-unification-and-stress-testing.md) |
+| **第六章** | **混合别名、跨题复用与统一定理审计** | 为什么 $45$ 在 $N=56$ 有效，$27$ 在 $N=74$ 有效，而前三阶矩在 $N=110$ 同时失败？如何检验方法迁移后的假设？ | [中文](chapters/06-grand-unification-and-stress-testing.zh-CN.md) · [EN](chapters/06-grand-unification-and-stress-testing.md) |
 
 ---
 
@@ -59,7 +59,7 @@ flowchart TD
 | 机制 | 触发症状（死结形态） | 核心破局动作 | 历史原型 | 现代形式化/工程落点 |
 | :--- | :--- | :--- | :--- | :--- |
 | **I. 障碍转结构** | 唯一性、单射性或可恢复性失效 | 不把误差当废料；将映射的核 $\ker \Phi$ 或余核实体化为新不变量 | Kummer 理想类群；Selberg 奇偶反例 | 别名核 $\ker \mathcal{O}$ 精确 RREF 提取与不可恢复定理 |
-| **II. 恒等式拆解与双线性色散** | 单变量算术函数剧烈振荡，直接求和误差失控 | 交换环精确卷积恒等式拆为 Type-I + Type-II，用 Cauchy–Schwarz 抹除未知系数 | Vinogradov $\to$ Vaughan $\to$ Heath-Brown；Linnik 色散法 | 抽象卷积环截断 + 双线性对角/非对角 Gram 拆分引擎 |
+| **II. 恒等式拆解与双线性色散** | 单变量算术函数剧烈振荡，直接求和误差失控 | 交换环精确卷积恒等式拆为 Type-I + Type-II，用 Cauchy–Schwarz 将一侧系数归入范数界 | Vinogradov $\to$ Vaughan $\to$ Heath-Brown；Linnik 色散法 | 抽象卷积环截断 + 双线性对角/非对角 Gram 拆分引擎 |
 | **III. 变分松弛与参数升维** | 硬组合示性函数锁死，距离目标阈值仅差常数倍 | 用带自由参数的二次型/高维光滑核包络硬条件，转为瑞利商或 LP/SDP 极值 | Selberg $\Lambda^2$-筛；Maynard–Tao 多维对称筛 | 离线 LP/SDP/特征值搜索 $\to$ 清分母整数证书自动编译 |
 | **IV. 对偶翻转与跨域词典** | 原空间呈现复杂的全局共谋或无法逐点控制 | 经 Fourier/Mellin、Schur–Gram 转置、Farkas 对偶或函数域几何词典翻转到谱空间 | Hardy–Littlewood 圆法；大筛法；Weil–Deligne 函数域类比 | 大筛法 Schur 对偶界、Farkas 锥障碍证书、双域指数损耗追踪 |
 | **V. 战略退让与非对称开关** | 目标受严格对合对称（如奇偶翻转 $T^2=\mathrm{id}$）保护 | 退半步改筛结构化余项，用线性权开关或非对称尺度耦合把坏项路由至双线性域 | 陈景润 $1+2$ 权重切换；Friedlander–Iwaniec 非对称筛 | 分支权重切换恒等式 + 显式边际清分母验证 |
@@ -71,7 +71,7 @@ flowchart TD
 
 本仓库提炼的方法论与 [`GX-Math`](https://github.com/GhostXia/GX-Math) 中的形式化研究主线互为表里：
 
-- **理论指导实践**：`GX-Genesis` 回答*“面对未解瓶颈，下一步该发明什么算子、构造什么反例、如何拆解接口、如何通过跨题压力测试锻造普适大定理”*；
+- **理论指导实践**　`GX-Genesis` 提出候选算子，明确可推翻它们的反例，并记录检验所用的输入范围和目标。
 - **配套实例。** [parity-tools](https://github.com/GhostXia/GX-Math/tree/main/parity-tools) 有 25 个 Lean 模块，包含 CEGIS 行等式和 Maynard 矩阵证书。[unified](https://github.com/GhostXia/GX-Math/tree/main/unified) 收录了算术可观测性与素数对判据。第六章对照形式前提、可行算例和反例，说明这些结果的适用范围。
 
 ## 仓库结构约定
