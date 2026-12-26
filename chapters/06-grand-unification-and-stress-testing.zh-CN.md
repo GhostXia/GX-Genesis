@@ -6,7 +6,7 @@
 
 前五章回答了**“如何针对一道未解难题撕开缺口、造出第一代新工具”**。然而，真正具有统治力的数学理论（如代数数论、平展上同调或算术张量几何 ATG），绝不是停留在单一问题的局部技巧，而是能够跨越多个问题域提供统一判据的**普适大定理体系**。
 
-本章的例子来自 [GX-Math](https://github.com/GhostXia/GX-Math)。`parity-tools/` 有 25 个 Lean 模块，`unified/` 有 39 个模块，方法卡编号 1–33。下文回顾早期十卡套件的演进，并检验后续判据的适用范围。
+本章的例子来自 [GX-Math @ aa7bfe4](https://github.com/GhostXia/GX-Math/tree/aa7bfe438c2306b303209de5e6019effa1007466)。`parity-tools/` 有 25 个 Lean 模块，`unified/` 有 41 个模块，方法卡编号 1–35。下文回顾早期十卡套件的演进，并检验后续判据的适用范围。
 
 ---
 
@@ -207,7 +207,7 @@ flowchart LR
 
 卡 12–14 把双线性锥判据缩到两个分量。`Delta11Input` 要求真实计数、误差分解、能量上界和严格余量
 $$4(A_{\rm obs}+B_{\rm obs})^2+12E_{\rm err}<(A_{\rm obs}-B_{\rm obs})^2.$$
-[卡 14](https://github.com/GhostXia/GX-Math/blob/main/unified/NonErgodicMasterClosure.lean) 在 $N=48$ 构造了完整输入，$P=[3,43]$、$d_{\rm hi}=6$、$q=3$，观测为 $(3,-2)$，$E_{\rm err}=1$，故 $16<25$。单独验证数值余量不能替代其余前提。$N=12$、$P=[3]$、$d_{\rm hi}=q=3$ 时虽有 $3\mid 9$，仍可有 $A=0$，放大引理必须另设 $A>0$。
+[卡 14](https://github.com/GhostXia/GX-Math/blob/aa7bfe438c2306b303209de5e6019effa1007466/unified/NonErgodicMasterClosure.lean) 在 $N=48$ 构造了完整输入，$P=[3,43]$、$d_{\rm hi}=6$、$q=3$，观测为 $(3,-2)$，$E_{\rm err}=1$，故 $16<25$。单独验证数值余量不能替代其余前提。$N=12$、$P=[3]$、$d_{\rm hi}=q=3$ 时虽有 $3\mid 9$，仍可有 $A=0$，放大引理必须另设 $A>0$。
 
 ---
 
@@ -216,14 +216,14 @@ $$4(A_{\rm obs}+B_{\rm obs})^2+12E_{\rm err}<(A_{\rm obs}-B_{\rm obs})^2.$$
 ### 1. 定义与可实现性
 
 - 逐项核对算术定义和量词。陈氏和哥德巴赫的计数标志需要证明能推出对应素性或 $P_2$ 性质。用 `#print axioms` 检查每个声明的依赖，另查前提能否同时成立。
-- 卡 27 保留两个充分条件，[非遍历覆盖主定理](https://github.com/GhostXia/GX-Math/blob/main/unified/NonErgodicCoveringGrandMaster.lean) 保留五个。$N=14$ 的同一上下文满足全部五项，这证明可实现性，不能推出独立性或对全部偶数的覆盖。
+- 卡 27 保留两个充分条件，[非遍历覆盖主定理](https://github.com/GhostXia/GX-Math/blob/aa7bfe438c2306b303209de5e6019effa1007466/unified/NonErgodicCoveringGrandMaster.lean) 保留五个。$N=14$ 的同一上下文满足全部五项，这证明可实现性，不能推出独立性或对全部偶数的覆盖。
 - 排除两类失效条件。违反已证模四因子规律的分支恒空。若 $B\ne0$，则“无素数对推出 $B=0$”在经典逻辑下已经等价于存在素数对。
 
 ### 2. 投影和闭集的量词
 
 有限整数可分解，故刘维尔函数 $\lambda(n)=(-1)^{\Omega(n)}$ 可计算。难点在于相关和的解析控制。对奇二次 Dirichlet 特征，$\chi^2=1$ 只在可逆剩余类上成立，例如 $\chi_4(2)=0$。把 $(1\pm\chi)/2$ 当作示性投影时须处理非单位。
 
-[卡 24](https://github.com/GhostXia/GX-Math/blob/main/unified/SiphonConfinementAndFreeQuarks.lean) 的边是 $p\to q$，其中 $q$ 为 $N-p$ 的素因子。在定理前提下，每个非空闭集至少含一个小素数。$N=2200$ 时，$C=\{3,13,1471\}$ 的补数为 $13^3,3^7,3^6$，故它封闭且包含大于 $\sqrt{2200}$ 的顶点。
+[卡 24](https://github.com/GhostXia/GX-Math/blob/aa7bfe438c2306b303209de5e6019effa1007466/unified/SiphonConfinementAndFreeQuarks.lean) 的边是 $p\to q$，其中 $q$ 为 $N-p$ 的素因子。在定理前提下，每个非空闭集至少含一个小素数。$N=2200$ 时，$C=\{3,13,1471\}$ 的补数为 $13^3,3^7,3^6$，故它封闭且包含大于 $\sqrt{2200}$ 的顶点。
 
 若 $4\mid N$ 且 $p\equiv1\bmod4$，则 $N-p\ge3$ 时至少有一个 $3\bmod4$ 的素因子。这不排除反向边。$N=128$ 的闭集 $\{3,5,7,11,13,23,29,41\}$ 同时含 $3\to5$ 和 $5\to3$，因为 $128-3=125$ 且 $128-5=123$。
 

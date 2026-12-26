@@ -54,17 +54,17 @@ Dedekind 随后将 Kummer 的同余条件实体化为环的子模（Dedekind 理
 ## 案例三：Vinogradov $\to$ Vaughan（1977）$\to$ Heath-Brown（1982）——把素数难题化归为平滑双线性核
 
 ### 1. 目标问题
-无条件估计素数上的劣弧指数和 $\sum_{n \le X} \Lambda(n) e(\alpha n)$（三素数定理的核心输入）以及算术级数素数均值（Bombieri–Vinogradov 定理）。
+估计劣弧上的 $\sum_{n\le X}\Lambda(n)e(\alpha n)$。相关的双线性估计也用于研究算术级数中的素数分布。
 
 ### 2. 朴素路线与精确死结
-在黎曼猜想（GRH）未知的情况下，复变积分留数法在劣弧（$\alpha$ 远离小分母有理数）上完全失效，因为无法排除 $\zeta(s)$ 零点靠近 $\operatorname{Re}(s)=1$ 的极端情况。直接对 $\Lambda(n)$ 求和，每一项都依赖整数的完整素分解，根本无从做平滑相消。
+直接取绝对值会丢失相位抵消，而不规则的 $\Lambda(n)$ 系数又使几何级数求和无法直接应用。
 
 ### 3. 破局一击（机制 II）
-Vinogradov 最早用极其晦涩的组合筛技巧硬拆素数和；1977 年 Vaughan 看穿了其纯代数本质，仅用 **4 项 Dirichlet 卷积恒等式**就重构了整个大厦：
-$$\Lambda = \Lambda_{\le U} + \mu_{\le V} * \log * \zeta - \mu_{\le V} * \Lambda_{\le U} * \zeta - \underbrace{(\mu_{> V} * \Lambda_{> U}) * \zeta}_{\text{纯双线性 Type-II 项}}$$
+令 $*$ 表示 Dirichlet 卷积，$\zeta(n)=1$（$n\ge1$）。由 $\log=\Lambda * \zeta$ 和 $\mu * \zeta=\delta$ 可得 [Vaughan 恒等式](https://github.com/GhostXia/GX-Math/blob/main/parity-tools/VaughanHeathBrown.lean#L117)
+$$\Lambda = \Lambda_{\le U} + \mu_{\le V} * \log - \mu_{\le V} * \Lambda_{\le U} * \zeta + (\mu_{>V} * \Lambda_{>U}) * \zeta.$$
 Heath-Brown（1982）进一步将其推广为任意阶 $(\delta - \zeta * \mu_{\le U})^{*k} = 0$（当 $n < (U+1)^k$）。
-- 前三项中至少有一个因子是平滑长区间上的常数函数 $\zeta(n)=1$ 或 $\log n$（**Type-I**），几何级数求和直接搞定！
-- 最后一项虽然包含两个完全未知的截断函数 $\alpha_m = \mu_{>V}(m)$ 和 $\beta_k = \Lambda_{>U}(k)$，但它是 $m \cdot k = n$ 的乘积双线性型（**Type-II**）！套一次 Cauchy–Schwarz 展开后，$\mu_{>V}$ 和 $\Lambda_{>U}$ 全部变成无害的平方和上界，指数和内部只剩下纯粹的几何级数 $\sum_m e\bigl(\alpha m (k_1 - k_2)\bigr)$！
+- 首项仅在短区间内有支集。中间两项分别带有 $\log$ 或常数因子，可做 Type I 求和，其中对 $\log$ 使用分部求和。
+- 末项写成 $\sum_{mk=n}\alpha_m\beta_k$，其中 $\alpha=\mu_{>V}$、$\beta=\Lambda_{>U}*\zeta$。对 $m$ 用 Cauchy–Schwarz 可提出 $\sum_m|\alpha_m|^2$。余下的 Gram 和仍含 $\beta_{k_1}\overline{\beta_{k_2}}$ 乘以关于 $m$ 的几何和，估计这一带权和才是 Type II 的任务。
 
 ### 4. 蒸馏出的新理论与现代回响
 确立了现代解析数论最强大的标准武器——**Type-I / Type-II 双线性色散范式**。从此，“如何在素数上控制某性质”被标准地降维为“如何在 Type-I 平滑和与 Type-II 双线性色散核上分别验证相消”。
@@ -77,22 +77,18 @@ Heath-Brown（1982）进一步将其推广为任意阶 $(\delta - \zeta * \mu_{\
 证明存在无穷多对素数，其差值小于某个绝对常数 $C$：$\liminf_{n\to\infty} (p_{n+1} - p_n) < \infty$。
 
 ### 2. 朴素路线与精确死结
-2005 年，Goldston–Pintz–Yıldırım（GPY）用 Selberg 筛同时筛可容许 $k$-元组 $(n+h_1, \dots, n+h_k)$，选取一维除数和依赖权重：
-$$\lambda_d = F\left(\frac{\log d}{\log R}\right) \quad \text{其中 } d \mid \prod_{i=1}^k (n + h_i)$$
-为了证明至少一个区间内含有 $\ge 2$ 个素数，要求素数和与总权重之比 $M(F)$ 满足 $\theta \cdot M(F) > 2$（其中 $\theta$ 是素数分布水平，无条件 Bombieri–Vinogradov 给出 $\theta = 1/2$）。
+对可容许元组 $(h_1,\ldots,h_k)$，GPY 构造对乘积 $\prod_i(n+h_i)$ 的除数求和。为了保证至少命中两个素数，需要使加权平均命中数严格大于一。从下方逼近一的估计不足以达到这个目的。
 
-**精确死结**：GPY 严格算出了**一维函数空间上的精确变分上确界** $\sup_F M(F) = 4$（当 $k \to \infty$）！代入 $\theta = 1/2$ 恰好得到：
-$$\frac{1}{2} \times 4 = 2 \quad \text{（不严格大于 } 2\text{，差毫厘而彻底锁死！）}$$
-此后八年间，学界普遍认为：除非像张益唐（2013 年春）那样含辛茹苦地在光滑模上突破 $\theta > 1/2$ 的解析硬骨头，否则纯筛法变分路线已经走到尽头。
+本书统一采用 [Maynard 命题 4.2–4.3](https://arxiv.org/pdf/1311.4600#page=5) 的归一化。分布水平记作 $\theta$，无条件情形可固定任意充分接近 $1/2$ 的 $\theta<1/2$。
 
 ### 3. 破局一击（机制 III）
 2013 年秋，James Maynard（以及独立工作的陶哲轩）发问：**为什么 $\lambda_d$ 只能依赖于乘积总除数 $d$ 的总对数 $\log d$，而不能分别记住它在每个坐标 $n+h_i$ 上分到的因子 $d_i$ 的各自大小？**
 
-仅仅将一维函数 $F(t)$ 升维为 $k$ 维单纯形 $\Delta_k$ 上的多元光滑对称函数 $F(t_1, \dots, t_k)$：
-$$w_n = \left(\sum_{d_i \mid n + h_i} \lambda_{d_1, \dots, d_k}\right)^2, \quad \lambda_{d_1, \dots, d_k} = \Biggl(\prod_{i=1}^k \mu(d_i)\Biggr) F\left(\frac{\log d_1}{\log R}, \dots, \frac{\log d_k}{\log R}\right)$$
-多维积分瑞利商的上确界瞬间从锁死的常数 $4$ 变成了发散函数：
-$$\sup_{F : \Delta_k \to \mathbb{R}} M_k(F) \sim \log k \xrightarrow{k \to \infty} +\infty$$
-不仅在 $\theta = 1/2$ 下轻松突破 $> 2$（证明有界间隔），甚至对任意 $m$ 都能满足 $> 2m$，一举顺带证出**固定区间内存在任意 $m$ 个素数聚簇**！
+权重为每个坐标保留一个除数，
+$$w_n=\left(\sum_{d_i\mid n+h_i\ \forall i}\lambda_{d_1,\dots,d_k}\right)^2.$$
+对单纯形上的容许测试函数，$I_k$ 积分 $F^2$，$J_k^{(i)}$ 积分第 $i$ 个边缘积分的平方。Maynard 的判据保证无穷多个平移至少命中 $\lceil\theta M_k/2\rceil$ 个素数，其中
+$$M_k=\sup_{I_k(F)>0}\frac{\sum_{i=1}^k J_k^{(i)}(F)}{I_k(F)}.$$
+故 $\theta M_k>2m$ 足以命中 $m+1$ 个素数。要命中两个，无条件下 $M_k>4$ 即可取充分接近 $1/2$ 的 $\theta$。由于 $M_k$ 无界增长，对每个固定的 $m$ 都有相应的区间长度，长度可依赖于 $m$。GX-Math 的 $k=5$ 矩阵示例只检验了商大于 $2$。
 
 ### 4. 蒸馏出的新理论与现代回响
 诞生了**多维变分筛法（Multidimensional Variational Sieve）**。这是数学史上最震撼的方法论示范之一：**所谓的“方法极限”，有时只是因为你把参数空间限制在了一维子流形上；升维松弛可以在零新增外部假设下直接击穿原有天花板。**

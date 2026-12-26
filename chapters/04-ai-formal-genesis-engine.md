@@ -6,11 +6,11 @@ English · [简体中文](04-ai-formal-genesis-engine.zh-CN.md) · [Prev: Histor
 
 In the era of pen-and-paper calculation, completing a single cycle of *"micro-scale tables $\to$ barrier localization $\to$ symmetry-breaking operator invention $\to$ axiomatic distillation"* routinely consumed years or spanned multiple generations.
 
-In the dual-engine era of **AI (symbolic/numerical exploration & high-throughput structural synthesis) $\times$ Formal Kernels (zero-axiom type checkers such as pure Lean 4)**, we can re-engineer human historical intuition into **hallucination-proof, reproducible, high-throughput discovery architectures**.
+AI and numerical search can suggest candidates. Formal verification checks precise statements and exposes the assumptions needed for each deduction.
 
 ---
 
-## 4.1 First Engineering Law: Strict Separation of Untrusted Exploration and Zero-Axiom Kernels
+## 4.1 Separating exploration from kernel verification
 
 Unchecked LLM reasoning and floating-point scripts suffer from a fatal vulnerability in mathematics: **hallucinations and silent approximation leaks** (omitted degenerate branches, conflated asymptotic quantifiers, rounding artifacts masquerading as positive margins). Conversely, working exclusively inside an interactive theorem prover (ITP) suffers from **exploratory rigidity**, making rapid parameter-space experimentation costly before definitions stabilize.
 
@@ -28,10 +28,10 @@ flowchart LR
     subgraph Bridge["Zero-Trust Certificate Compiler"]
         B1["Float/Rational Vectors → Cleared-Denominator Int Tuples"]
         B2["Prime/Ideal Branches → Explicit Finite Witness DAGs"]
-        B3["Open Analytic Inputs → Zero-Axiom Explicit Structure Params"]
+        B3["Open analytic inputs → explicit structure parameters"]
     end
 
-    subgraph Kernel["Zero-Sorry Formal Kernel"]
+    subgraph Kernel["Formal kernel"]
         K1["Unconditional Universal Algebraic/Analytic Core"]
         K2["One-Call Verified Positive Theorem Certificates"]
         K3["One-Call Verified Tombstone Certificates (No-Go / Barrier)"]
@@ -44,7 +44,7 @@ flowchart LR
 ```
 
 > [!CAUTION]
-> **The Zero-Trust Rule**: The formal kernel **never trusts** external Python scripts, LP solvers, or unverified preprints. The exploratory sandbox is permitted any heuristic to *find* candidates, but every candidate must compile down to **exact integer inequalities, polynomial/ring identities, or explicitly isolated `structure` hypotheses** checked 100% deductively by the kernel (zero `sorry`, zero custom global `axiom`s).
+> **Check the statement and its dependencies.** Lean checks the encoded claim under its hypotheses. Use `#print axioms` for each reported declaration. An empty list, standard axioms only, and a missing report are three different outcomes. Verify separately that external data encode the intended arithmetic objects.
 
 ---
 
@@ -56,13 +56,12 @@ Operationalizing the six generative mechanisms of Chapter 2 yields five concrete
 
 Historically, researchers often spent months pushing estimates inside a model secretly locked by parity or local congruence aliasing. **Counterexample-Guided Inductive Synthesis (CEGIS)** compresses that cycle to minutes:
 
-1. **Input**: Finite scale $N$, target functional $T(f)$ (e.g., prime-pair weight), and current observable set $\mathcal{O}_k = \{\Phi_1, \dots, \Phi_m\}$.
-2. **Exact Nullspace Audit**: Compute exact rational RREF or exact simplex feasibility over $\mathbb{Q}$ for the observation matrix of $\mathcal{O}_k$, searching for a nonnegative alias pair $(f^+, f^- \ge 0)$ satisfying:
-   $$\mathcal{O}_k(f^+) = \mathcal{O}_k(f^-) \quad \text{with} \quad T(f^+) > 0,\; T(f^-) = 0$$
-3. **Automated Branching**:
-   - **Alias pair found**: Automatically compile a **zero-axiom Tombstone Certificate** proving inside the kernel that *no decoder whatsoever* (even arbitrarily nonlinear) can recover $T$ from $\mathcal{O}_k$;
-   - **Automated Ablation & Operator Selection**: Sweep a candidate pool of new operators (higher prime-power divisors, local quadratic characters, short off-diagonal convolution moments, nonlinear spectral moments) to identify the minimal-cost operator $\Phi_{\text{new}}$ satisfying $\Phi_{\text{new}}(f^+) \neq \Phi_{\text{new}}(f^-)$, append $\mathcal{O}_{k+1} = \mathcal{O}_k \cup \{\Phi_{\text{new}}\}$, and iterate;
-   - **Alias cone empty**: Extract the exact rational Farkas dual multiplier $y^*$, clear denominators, and compile directly into a **zero-axiom positive lower-bound theorem certificate**!
+1. **Fix the model.** Record the scale $N$, admissible inputs, a rational observation matrix $A$, and the target $T(f)=t^\top f$ with $t\ge0$.
+2. **Recovering the value.** On the full nonnegative cone, exact RREF either gives $A^\top y=t$, so $T(f)=y^\top Af$, or a vector $v\in\ker A$ with $t^\top v\ne0$. Its positive and negative parts have equal observations and unequal values. Additional input constraints must hold for both parts.
+3. **Testing positivity.** To disprove a decoder for $T>0$, find two admissible inputs with equal observations, one with positive target and one with zero target. On a cone, scale both so the positive value is $1$ and solve the resulting feasibility problem. A new row that separates this pair must still be tested on the remaining pairs.
+4. **Certifying a strict lower bound.** For fixed feasible $Af=b,\ f\ge0$, check $A^\top y\le t$ and $b^\top y>0$. With $A=I_2$, $T(f)=f_1$ and $b=(0,1)$, recovery is unique and the target is zero. Absence of aliases alone gives no strict lower bound.
+
+In GX-Math at $N=56$, Python finds two separating moduli below $56$ for the displayed pair, $27$ and $45$. Lean checks non-recovery on the supplied rows. At $N=60$ it checks a linear combination of rows, leaving the sign of the recovered value open.
 
 ### Loop B: Multidimensional Variational Kernel & Identity Synthesizer (Mechanisms II & III)
 
@@ -71,8 +70,8 @@ Modeled on Selberg, Vaughan, and Maynard, this loop turns "guessing miraculous a
 1. **Parameterized Basis Expansion**:
    - Parameterize candidate ring identities $\sum c_{i,j} (\zeta^{*i} * \mu_{\le U}^{*j})$ in a convolution ring; or
    - Expand symmetric polynomial bases $F(t_1, \dots, t_k) = \sum_{|\alpha| \le d} c_\alpha t^\alpha$ on the $k$-simplex $\Delta_k$ or piecewise envelopes over Buchstab branch trees.
-2. **Offline Extremal Optimization**: Solve generalized eigenvalue problems (Rayleigh quotients $\lambda_{\max}(A,B)$), LPs, or SDPs / Sum-of-Squares (SOS) decompositions numerically in the sandbox to obtain optimal real coefficients $\mathbf{c}^*$.
-3. **Rationalization & Cleared-Denominator Emission**: Project $\mathbf{c}^*$ onto integer tuples $\tilde{\mathbf{c}} \in \mathbb{Z}^M$ via a common denominator $D$ (e.g., $D = 10^6$ or continued-fraction approximants) and emit pure integer kernel definitions. The formal kernel never needs to know *how* the eigenvalue was found—checking a single cleared-denominator integer inequality `472749 < evalSieve` seals the unconditional theorem.
+2. **Search for candidates.** Numerical optimization suggests coefficients. Its output alone gives no optimality certificate.
+3. **Check an exact witness.** Rationalize the vector and clear denominators. In [MaynardRayleighCert](https://github.com/GhostXia/GX-Math/blob/main/parity-tools/MaynardRayleighCert.lean), Lean verifies $270602810/135106464>2002/1000$ on the supplied matrices. Python computes the simplex integrals. The floating estimate $1.965288$ concerns four trial functions and gives no global upper bound.
 
 ### Loop C: Micro-Lab Scaling Extractor & Late-Counterexample Hunter (Reverse Stage I)
 
@@ -89,15 +88,15 @@ When attacking major open conjectures, two failure modes must be avoided equally
 
 **Honest Conditional Interfaces** resolve this cleanly:
 
-1. **Zero-Global-Axiom Encapsulation**: Package the exact unresolved analytic bottleneck (e.g., an explicit small-constant `abc` threshold, an off-diagonal bilinear dispersion bound, or a genus-$g$ height bound) as an ordinary Lean `structure AnalyticInput` passed explicitly as a theorem hypothesis:
+1. Package an unresolved input such as a bilinear dispersion bound in a Lean structure. Make each assumption explicit in the result.
    ```text
    theorem main_closure (h : AnalyticInput) : TargetConjecture
    ```
-   The repository maintains **100% zero `sorry` and zero custom global axioms**, while forcing every downstream consumer to carry `h` transparently in its type signature.
+   Test that the hypotheses can hold. For global `ExplicitAbcAt 1 q K`, the [Nitaj counterexample in GX-Math](https://github.com/GhostXia/GX-Math/blob/main/erdos-364/if/P364ExplicitABCNonexistence.lean) rules out integer $K\le131,1134,4129$ for $q=3,4,5$ respectively. Implications in those ranges are vacuous.
 2. **Bidirectional Gap Squeezing**:
-   - **Top-Down Threshold Weakening**: Refine algebraic reductions, cube-scalings, and weight switches to demand progressively weaker constants/exponents in `AnalyticInput` (e.g., shrinking surviving open endpoint pairs from $338$ down to $19$);
+   - **Weaken inputs.** Record which quantifiers, constants and exponents change. Test any coverage hypothesis against the original goal in its stated range.
    - **Bottom-Up Unconditional Expansion**: Expand unconditional ideal descents, Large Sieve dual bounds, mod-$p^2$ rigidity, and kernel primality engines from below;
-   - **Quantitative Gap Dashboard**: Lock the exact numerical gap between top and bottom in machine-checked certificates (e.g., certifying a `3/5` function-field exponent against a `9/10` integer-domain blockage to isolate an exact `3/10` gap).
+   - **Check the remaining gap.** Verify that flags imply actual primality, shifts are correct and the enumerated lists are exhaustive. Record any missing proof as an input.
 
 ---
 
@@ -113,7 +112,7 @@ Loops A–D push structural breakthroughs inside a single problem, but when **th
 - **Mode E2 · Cross-Problem Stress-Testing Flywheel (for universalization)**:
   1. **Deploy**: Select 3–5 frontier open problems with mutually distinct structure (product-set collisions, Sidon sets, powerful sums, shifted prime-factor chains, harmonic numerators) and attempt to close each with existing cards;
   2. **Failure Autopsy**: For each failure, answer exactly one question—*"Which universal structure is the current theorem missing?"*—and classify the gap as **domain too narrow** (e.g., primes $p$ only), **missing dual/pairing bridge** (e.g., difference energy without convolution–autocorrelation duality), or **one-sided polarity** (e.g., ascending divisibility chains without descending contraction);
-  3. **Forge & Re-Fuse**: Encode the gap as a zero-dependency kernel card with a zero-axiom computational witness, merge it into $V_{n+1}$, and redeploy.
+  3. Add a worked example and its dependency report before incorporating the result into $V_{n+1}$.
 
 > [!NOTE]
 > Mode E1 halts when **$P^*$ closes** or **$\Delta_k$ converges to a recognized hard boundary (handed off to Loop D's Honest Conditional Interface)**; Mode E2 halts when **two consecutive deployment rounds expose no new gap type**, or when a newly forged card independently reproduces an upstream proof skeleton (Chapter 6 §6.4–§6.5).
@@ -126,9 +125,9 @@ Combining all five loops yields a clean five-layer modular architecture for any 
 
 | Layer | Module Role | Kernel Trust Level | Core Responsibility |
 | :--- | :--- | :--- | :--- |
-| **L1 · Pure Universal Core** | `lean/pure/*Core.lean` | **100% Unconditional Kernel Trust** | Zero-dependency commutative rings, convolution truncations, bilinear dispersion, observability kernels, sieve envelopes, and ideal reduction engines |
-| **L2 · Compiled Positive Certificates** | `lean/pure/*Certs.lean` | **100% Unconditional Kernel Trust** | Cleared-denominator certificates emitted offline and verified in one call by L1 (branch closures, multi-branch sieve bounds, finite-range sweeps) |
-| **L3 · Tombstone & Barrier Certificates** | `lean/pure/*BarrierCerts.lean` | **100% Unconditional Kernel Trust** | Zero-axiom impossibility theorems certifying exact alias pairs, Farkas cone barriers, explicit counterexamples, and method exponent gaps |
+| **L1 · Pure Universal Core** | `lean/pure/*Core.lean` | **Encoded statement and its hypotheses** | Zero-dependency commutative rings, convolution truncations, bilinear dispersion, observability kernels, sieve envelopes, and ideal reduction engines |
+| **L2 · Compiled Positive Certificates** | `lean/pure/*Certs.lean` | **Encoded statement and its hypotheses** | Cleared-denominator certificates emitted offline and verified in one call by L1 (branch closures, multi-branch sieve bounds, finite-range sweeps) |
+| **L3 · Barrier certificates** | `lean/pure/*BarrierCerts.lean` | **Checked within the stated model** | Alias pairs, infeasible systems and explicit counterexamples with their domains and quantifiers |
 | **L4 · Honest Conditional Bridges** | `if/*Bridge.lean` | **Kernel-Checked Implication (Explicit Hypothesis)** | Physically isolated from unconditional directories; encapsulates open inputs as explicit `structure` parameters and proves end-to-end closure |
 | **L5 · Exploratory & Compiler Toolchain** | `tools/*.py` | **Untrusted (Candidate Synthesis Only)** | Finite micro-labs, exact RREF ablation finders, LP/SDP variational solvers, adversarial counterexample hunters, and `Python → Lean` compilers |
 
@@ -149,7 +148,7 @@ Every lesson below comes from real submissions, errors, and fixes in `GX-Math` a
 | 7 | Prolonged absence of real progress | **Stop-loss pause**: set a no-progress time budget; on expiry, pause and log partial results and gaps to the ledger |
 | 8 | Absolute local paths leak into docs and scripts | **Pre-publish sanitization**: scan the whole repository and convert to repository-relative paths as a mandatory pre-push check |
 | 9 | Axiom conventions diverge between your modules and an external benchmark | **Third-party compliance audit**: run the benchmark's own audit script (e.g., `check_lean_kit.py`) over all modules for axiom and hypothesis-leak checks |
-| 10 | Concrete finite facts are awkward to derive from general lemmas | **Zero-axiom computational witnesses**: use kernel-decidable computation on finite instances so certificates carry `NONE (0 axioms)`, serving as independent calibration points for general theorems |
+| 10 | Finite examples | Check the exact instance and inspect `#print axioms` before labelling it axiom-free |
 
 ---
 

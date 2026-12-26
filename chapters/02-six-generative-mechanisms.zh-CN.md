@@ -18,9 +18,9 @@
 ### 核心破局算子
 **不要把失效当作“证明失败的废料”，而是把映射失效的精确部分——核（Kernel）、余核（Cokernel）或商群缺陷——直接定义为头等数学对象，并对这个缺陷空间做代数分类与维数度量。**
 
-- **算术可观测性形式**：设线性可观测映射为 $\mathcal{O}: \mathbb{R}^N \to \mathbb{R}^m$，目标泛函为 $T(f)$。什么时候不存在任何（哪怕任意非线性）解码器 $D$ 能在非负锥 $f \ge 0$ 上从 $\mathcal{O}(f)$ 恢复 $T(f)$ 的正负性？
+- **算术可观测性。** 令 $\mathcal O$ 为线性观测，$T(f)=t^\top f$ 且 $t\ge0$。在非负锥上，无法由观测判定 $T(f)>0$ 的充要条件是
   $$\exists f^+, f^- \ge 0 \quad \text{使得} \quad f^+ - f^- \in \ker \mathcal{O} \quad \text{且} \quad T(f^+) > 0,\; T(f^-) = 0$$
-  此时差向量 $\delta = f^+ - f^- \in \ker \mathcal{O}$ 就是**精确别名向量（Exact Alias Vector）**。一旦把 $\ker \mathcal{O}$ 实体化并用精确有理数消元（RREF）算出来，我们不仅得到了零公理的不可恢复主定理，更可以通过对候选新算子 $\Phi_{\text{new}}$ 测试 $\Phi_{\text{new}}(f^+) \neq \Phi_{\text{new}}(f^-)$，**定量计算破除别名所需的最小新除数或最小非线性矩**。
+  若只需否定**数值恢复**，$T(f^+)\ne T(f^-)$ 即可。对有理数据，用精确消元检验 $t^\top$ 是否属于观测矩阵的行空间。候选新观测需区分这对输入，加入后仍要复查其他别名。
 - **代数/上同调形式**：
   - 唯一分解整环（UFD）失效 $\Longrightarrow$ 定义主理想整环对主理想子群的商：理想类群 $\mathrm{Cl}(\mathcal{O}_K) = \mathcal{I}_K / \mathcal{P}_K$。只要证出类数 $h_K$ 不被指数 $p$ 整除（或用有限代表元覆盖商群的每个陪集分支），原本断裂的下降法立刻在有限分支树上恢复闭环！
   - 局部解拼不成全局解 $\Longrightarrow$ 定义 Tate–Shafarevich 群 $\amalg$ 或上同调群 $H^1$，将“拼不起来”转化为有限交换群的阶与配对计算。
@@ -35,7 +35,7 @@
 需要对高度不规则、剧烈振荡的单变量算术函数 $w(n)$（如 von Mangoldt 函数 $\Lambda(n)$、Möbius 函数 $\mu(n)$ 或筛余示性函数）在稀疏子集或指数相位下求和 $\sum_{n \le X} w(n) f(n)$，直接逐项取绝对值或单变量逼近会导致误差远大于主项。
 
 ### 核心破局算子
-**先退回纯代数交换环（Dirichlet 卷积环），用 100% 零近似损耗的恒等式将单变量函数撕裂为“平滑长单和（Type-I）”与“双变量短卷积（Type-II）”；随后对 Type-II 项施用 Linnik 色散法（Cauchy–Schwarz 平方展开），一举抹除最难未知系数的算术结构！**
+用卷积恒等式分离 Type I 和与 Type II 双线性和。对 Type II 用 Cauchy–Schwarz，将其中一组系数移到平方范数中。
 
 1. **环上精确分解模板（Vaughan / Heath-Brown 型）**：
    在具有单位元 $\delta$ 的卷积交换环 $(\mathcal{A}, +, *)$ 中，利用 $\mu * \zeta = \delta$ 及截断函数 $\mu_{\le U}$，对任意阶 $k \ge 1$ 构造精确恒等式：
@@ -44,7 +44,7 @@
 2. **双线性色散消元模板（Linnik Dispersion / Cauchy–Schwarz）**：
    对于拆出的双线性形式 $\mathcal{B}(\alpha, \beta) = \sum_{m \in M} \sum_{n \in N} \alpha_m \beta_n K(m, n)$，无论系数 $\alpha_m$ 多么神秘（哪怕包含未解的素数分布信息），Cauchy–Schwarz 直接将其剥离为纯 $\ell^2$ 能量：
    $$\bigl|\mathcal{B}(\alpha, \beta)\bigr|^2 \le \left(\sum_{m \in M} |\alpha_m|^2\right) \sum_{n_1, n_2 \in N} \beta_{n_1}\overline{\beta_{n_2}} \underbrace{\sum_{m \in M} K(m, n_1)\overline{K(m, n_2)}}_{G(n_1, n_2)\text{：平滑核的 Gram 内积}}$$
-   接着将右侧精确拆为**对角项**（$n_1 = n_2$）与**非对角项**（$n_1 \neq n_2$）。至此，原本无法触碰的素数问题，被彻底转化为**纯平滑函数 $K(m,n)$ 在不同参数 $n_1 \neq n_2$ 之间的正交抵消问题**！
+   把 Gram 和拆为对角项与非对角项，两部分仍需控制 $\beta$ 权重。
 
 ---
 
@@ -61,9 +61,9 @@
   $$\mathbf{1}_{\gcd(n,P)=1} \le \left(\sum_{d \mid \gcd(n,P)} \lambda_d\right)^2 \quad (\lambda_1 = 1)$$
   展开平方后求和，主项瞬间变为关于自由参数向量 $\boldsymbol{\lambda}$ 的显式正定二次型 $\boldsymbol{\lambda}^\top Q \boldsymbol{\lambda}$。对 $\boldsymbol{\lambda}$ 求精确二次极小（Möbius 对角化），立刻绕开组合容斥的指数级符号爆炸。
 - **参数空间升维（GPY $\to$ Maynard–Tao 模板）**：
-  当一维参数族 $\lambda_d = F\left(\frac{\log d}{\log R}\right)$ 的变分上确界 $\sup_F \frac{J(F)}{I(F)} \le 2$ 被锁死在临界线以下时，不要在同一函数空间里死磕，而是**提高变分空间的耦合维数**：
-  $$\lambda_{d_1, \dots, d_k} = F\left(\frac{\log d_1}{\log R}, \dots, \frac{\log d_k}{\log R}\right), \quad \operatorname{supp}(F) \subseteq \Delta_k = \left\{t \in \mathbb{R}_{\ge 0}^k : \sum_{i=1}^k t_i \le 1\right\}$$
-  在 $k$ 维单纯形上，高维瑞利商的最大特征值随维数呈 $\frac{\log k}{2} \to \infty$ 无界增长，**无需任何新的底层数论分布假设**即可凭借纯变分自由度冲破临界壁垒！
+  为每个平移分别保留一个除数，使用定义在单纯形上的测试函数
+  $$\Delta_k=\{t\in\mathbb R_{\ge 0}^k:\ \sum_i t_i\le1\},\qquad M_k=\sup_{I_k(F)>0}\frac{\sum_i J_k^{(i)}(F)}{I_k(F)}.$$
+  [第三章](03-historical-autopsies.zh-CN.md) 中的 $M_k$ 无界增长。素数个数下界为 $\lceil\theta M_k/2\rceil$，从下方取充分接近 $1/2$ 的 $\theta$ 时，$M_k>4$ 足以命中两个素数。
 
 ---
 
@@ -78,8 +78,8 @@
 1. **算子伴随与 Schur–Gram 对偶（大筛法模板）**：
    要证算子 $T: \mathbb{C}^N \to \mathbb{C}^M$ 对**一切任意输入序列** $a_n$ 满足 $\sum_j |(Ta)_j|^2 \le \Delta \sum_n |a_n|^2$，直接对复杂的 $a_n$ 分析毫无头绪；但线性代数算子范数恒有 $\|T\|_{2\to 2}^2 = \|T T^*\|_{2\to 2}$！翻转到对偶侧 $T T^*$ 后，未知序列 $a_n$ 完全消失，只剩已知特征或指数相位构成的小维数 Gram 矩阵行和界（Schur 判据）。
 2. **凸锥与 Farkas 障碍对偶**：
-   原问题（Primal）：“是否存在非负算术分布满足给定矩约束且避开素数？” $\Longleftrightarrow$ 对偶问题（Dual）：“是否存在一组实乘子 $y$，使全部观测算子的线性组合构成目标的逐点上下界？”
-   **对偶可行解直接给出正定理的构造性证明证书；原问题可行别名对直接给出不可能性定理的反例证书。两者必居其一，零灰色地带。**
+   固定可行的有限系统 $Ax=b,\ x\ge0$ 与 $t\ge0$。由线性规划对偶，以下两种情况恰有一种成立。或有可行解使 $t^\top x=0$，或有乘子 $y$ 满足 $A^\top y\le t$ 且 $b^\top y>0$。
+   后者对每个可行解给出 $t^\top x\ge y^\top Ax=b^\top y>0$。这个下界只针对给定观测 $b$，其他观测下能否精确恢复数值仍需另证。
 3. **跨域几何词典（$\mathbb{Z} \leftrightarrow \mathbb{F}_q[T]$）**：
    整数环 $\mathbb{Z}$ 上没有导数、没有几何形变、没有紧致代数簇；而在函数域 $\mathbb{F}_q[T]$ 中，整数对应多项式，素数对应不可约多项式，指数和对应代数簇上 $\ell$-进层的 Frobenius 自同态迹 $\operatorname{Tr}(\mathrm{Frob}, H^i_c)$。先在几何刚性极强的函数域里利用 Poincaré 对偶与权滤波找出真正的结构不等式，再寻找它在整数域的解析/筛法投影。
 4. **去复数化的纯整数谱对偶（Complex-Free Integer Spectral Duality）**：

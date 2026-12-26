@@ -34,15 +34,12 @@ Chapters 1 through 4 established Reverse Epistemology, the Six Generative Mechan
 
 ## Phase 2: Dual Barrier Audit — Falsify Dead Routes Before Grinding Constants
 
-**Objective**: Use dual linear/cone auditing within the first hour to determine whether the chosen technical route is already mathematically locked by a nullspace symmetry.
+**Objective.** Identify exactly which claim a finite counterexample can refute.
 
 - **Action Items**:
-  1. Explicitly list **every observable $\mathcal{O}$ your proposed method actually reads**;
-  2. Run exact rational RREF alias-kernel extraction or Farkas dual LP at scale $N$:
-     - Test whether there exist $f^+, f^- \ge 0$ indistinguishable under $\mathcal{O}$ ($\mathcal{O}(f^+) = \mathcal{O}(f^-)$) yet opposite on the target functional;
-  3. **Hard Discipline**:
-     - **If an alias pair or Farkas barrier exists**: **Halt all constant-pushing and tree-splitting immediately!** Compile the counterexample pair into a formal **Tombstone Certificate** inside the kernel, and advance straight to Phase 3 to synthesize an operator that separates $(f^+, f^-)$;
-     - **Only if the dual audit confirms feasibility (zero structural alias)** should effort be invested in sharpening analytic constants or interval subdivisions.
+  1. Record the domain, admissible inputs, observables, target and quantifiers, including any lower cutoff for $N$.
+  2. For value recovery, seek equal observations with different target values. For positivity detection require a positive and a zero value. For a fixed feasible observation $b$, a feasible zero refutes a strict lower bound, while $A^\top y\le t,\ b^\top y>0$ certifies one.
+  3. **Stop only the refuted claim.** Verify all constraints on the witness. A single finite failure can refute a universal statement including that scale. It leaves a claim for all sufficiently large $N$ open. A smaller domain, extra observations or a different target require a new audit.
 
 ---
 
@@ -87,10 +84,10 @@ Match the exact deadlock symptom exposed in Phase 2 against the prescriptive mat
 A living theoretical system keeps two equally rigorous ledgers:
 
 - **The Positive Milestone Ledger**: Every newly closed unconditional branch, every reduction weakening the required `AnalyticInput` threshold, and every newly distilled universal engine;
-- **The Tombstone Certificate Ledger**: Every dead route permanently sealed by zero-axiom RREF alias certificates, Farkas cone barriers, late semiprime counterexamples, or dual-domain exponent loss trackers.
+- **Counterexamples.** Keep the failed statement, the witness and all admissibility checks together.
 
 > [!TIP]
-> **The Compounding Advantage**: When every dead end is permanently sealed by a machine-checked Tombstone Certificate, every repetitive branch proof is automated via a cleared-denominator Certificate Compiler, and every remaining open gap is quantitatively bracketed by an Honest Conditional Interface, mathematical discovery ceases to rely on fragile strokes of luck—becoming a **monotonically converging structural discipline**.
+> Before reusing a counterexample, check that the new claim has the same hypotheses and quantifiers.
 
 ---
 
@@ -114,7 +111,7 @@ Before committing weeks to any new proof attempt, theoretical abstraction, or fo
 1. **Canonical Form**: Have all trivial scalings and redundant variables been stripped down to a single canonical equation or inequality?
 2. **Near-Miss Audit**: Do I hold an explicit small-scale ledger of trivial solutions and near-misses, and does my proposed argument invoke the exact constraint that excludes those near-misses?
 3. **Explicit Observables**: Exactly which observables $\mathcal{O}$ does my approach read, and which structural correlations has it discarded?
-4. **Dual First**: Have I run a small-scale Farkas / alias-kernel check *before* grinding constants, confirming $\mathcal{O}$ is not locked by an involution symmetry?
+4. **Scope of the test.** Which assumptions and scales did the alias or feasibility search actually cover?
 5. **Targeted Symmetry-Breaking**: If an alias pair $(f^+, f^-)$ exists, does my newly proposed operator take provably distinct values on $f^+$ and $f^-$?
 6. **Algebra Before Analysis**: Before applying analytic approximations, have I exhausted exact ring convolution identities to separate smooth Type-I terms from bilinear Type-II terms losslessly?
 7. **Dimensional Freedom**: If stalled just below a threshold by an $O(1)$ factor, is the analytic input truly insufficient, or is my variational test function trapped on a 1D submanifold?

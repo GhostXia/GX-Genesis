@@ -6,7 +6,7 @@ English · [简体中文](06-grand-unification-and-stress-testing.zh-CN.md) · [
 
 Chapters 1 through 5 answered **how to crack a single open bottleneck and forge a first-generation tool**. Yet truly dominant mathematical theories—such as algebraic number theory, étale cohomology, or Arithmetic Tensor Geometry (ATG)—never remain single-problem devices; they mature into **universal theorem frameworks** governing an entire landscape of problems.
 
-Drawing directly from live formal combat in [`GX-Math`](https://github.com/GhostXia/GX-Math) (evolving 25 zero-dependency modules in `parity-tools/` into the 10-card, 13-module grand unification suite in `unified/`), this chapter codifies the five higher-order mechanisms and anti-pattern audits that elevate **local proof tools into genuinely unified universal theories**.
+The examples come from [GX-Math @ aa7bfe4](https://github.com/GhostXia/GX-Math/tree/aa7bfe438c2306b303209de5e6019effa1007466). Its `parity-tools/` directory has 25 Lean modules and `unified/` has 41 modules spanning cards 1–35. We trace how the early ten-card suite grew and examine the limits of the later criteria.
 
 ---
 
@@ -39,7 +39,7 @@ In `GX-Math`, three independently developed pillars turned out to share an exact
 
 | Independent Pillar | Original Perspective & Objects | Limitation in Isolation | Shared Isomorphic Core |
 | :--- | :--- | :--- | :--- |
-| **Consecutive Powerful Numbers (`erdos-364`)** | Static Diophantine equations; $\forall p \mid n,\; v_p(n) \ge 2$ | Pure algebraic descent; no information-theoretic observability view | Powerful numbers are exact nontrivial fibers sharing the $2$-truncated valuation of their radical $\mathrm{rad}(n)$ |
+| **Consecutive powerful numbers (`erdos-364`)** | Every prime factor $p$ of a positive $n$ has $v_p(n)\ge2$ | The radical records support | $6$ and $36$ have radical $6$. Only the latter is powerful. One must distinguish multiplicity one from multiplicity at least two |
 | **Divisibility Dynamics (`divisor-dynamics`)** | Orbits $x_{t+1} = \operatorname{lcm}(x_t, D(x_t))$; terminal bound $v_p \le m-1$ | Combinatorial step bounds only | Terminal multiplicity $v_p \le m-1$ is `IsMFree m`; divisor collisions are $m$-truncated aliases |
 | **Parity-Barrier Toolkit (`parity-tools`)** | `SameMTruncVal m` ladder & bilinear jump $\tau = \zeta * \zeta$ | Static integer pairs only; no dynamical orbits | `SameMTruncVal m` is an exact congruence invariant under $\operatorname{lcm}$ transitions |
 
@@ -71,7 +71,7 @@ Micro-lab probing of signed divisor collisions (`qdz960`) uncovered an empirical
 
 **Strategic De-Complexification**: Classical expositions prove positivity of Ramanujan collision sums via complex exponentials $\sum_{(a,q)=1} \bigl|\sum_{x \in A} e(ax/q)\bigr|^2 \ge 0$, dragging heavy complex-analysis dependencies into formalization. By expanding $c_q(x - y)$ via pure integer Kluyver–Möbius convolution instead, one proves the exact additive–multiplicative spectral identity in **100% pure `Int` (zero complex numbers, zero external libraries)**:
 $$\sum_{x, y \in A} c_q(x - y) = \sum_{d \mid q} d\,\mu(q/d) \sum_{r < d} A(d, r)^2 = \varphi(q)|A| + \sum_{\substack{x,y \in A \\ x \neq y}} c_q(x - y),$$
-securing unconditional variance nonnegativity $E_q(A) \ge 0$ and fusing directly with Card 2+3's dual-error stability!
+Variance identities give $E_q(A)\ge0$ at prime and prime-power moduli. Under balanced noise, $E_p(w_{\rm obs})>2E_p(l)$ forces positive true energy. An off-diagonal conclusion requires accounting for the diagonal term. A singleton already has positive total energy.
 
 ---
 
@@ -89,7 +89,7 @@ flowchart TD
     G1["Gap Type 1: Domain Too Narrow\n(Prime p only; missing prime powers p^k & composite CRT tensors)"]
     G2["Gap Type 2: Missing Dual Pairing\n(Difference energy only; missing convolution–autocorrelation & Fejér pairing)"]
     G3["Gap Type 3: One-Sided Polarity\n(Bottom-up truncation & ascending chains only; missing top-layer collapse & descending contraction)"]
-    U["Synthesize Zero-Dependency New Card (Card n+1)\n0-sorry kernel verification + 0-axiom concrete computational witness"]
+    U["Synthesize a new card (Card n+1)\nCompile and inspect examples, hypotheses and axiom reports"]
 
     M --> T --> D
     D --> G1 & G2 & G3
@@ -195,5 +195,29 @@ flowchart LR
 ### Additional Guardrail: Anti-Circular Premise Audit & Pre-Formalization Edge-Case Probing
 
 When building honest conditional interfaces (e.g., `S5Input → MainGoal`) or absorbing external mechanisms, two extra audit rules apply:
-1. **Anti-Circular Premise Audit**: Before admitting any candidate hypothesis into a conditional interface, verify that it does not silently reduce to an **equivalent restatement of the target** under the chosen cutoff (e.g., a seemingly geometric "retained-row positivity" condition that collapses to the exact target set). Any circular or mean-only candidate must be barred from the interface and sealed in a machine-checked **Refuted Boundaries Ledger** as a permanent tombstone.
+1. **Audit for circularity.** If a premise is equivalent to the target on the stated domain, record the equivalence. A further reduction requires a condition that can be checked independently.
 2. **Probe-Before-Absorb Edge-Case Discipline**: Even when an external mechanism looks airtight on paper (such as filtering triprimes via $(2 - \mathrm{bdc})(1 - \lambda)$ on rough windows), run a finite micro-lab sweep before writing a single line of Lean—live probing immediately caught prime-cube counterexamples $p^3 \in \{125, 1331, 4913, 6859\}$ where bare `bdc = 1` fails, forcing the upgrade to prime-power multiplicity `bandMult` and yielding a **stronger unconditional theorem requiring zero quartic bound**.
+
+### Closing the non-ergodic case study
+
+Cards 12–14 reduce a bilinear cone criterion to two components. `Delta11Input` requires actual counts, an error decomposition, an energy bound and the strict margin
+$$4(A_{\rm obs}+B_{\rm obs})^2+12E_{\rm err}<(A_{\rm obs}-B_{\rm obs})^2.$$
+[Card 14](https://github.com/GhostXia/GX-Math/blob/aa7bfe438c2306b303209de5e6019effa1007466/unified/NonErgodicMasterClosure.lean) constructs the full input at $N=48$ with $P=[3,43]$, $d_{\rm hi}=6$, $q=3$, observations $(3,-2)$ and $E_{\rm err}=1$, giving $16<25$. A numerical margin alone leaves the other hypotheses open. At $N=12$, $P=[3]$ and $d_{\rm hi}=q=3$, we have $3\mid9$ yet $A=0$. Amplification requires a separate proof of $A>0$.
+
+---
+
+## 6.7 Formal audits and asymmetric projections
+
+### 1. Definitions and realizability
+
+- Check each arithmetic definition and quantifier. Chen and Goldbach flags need proofs of the corresponding prime or $P_2$ property. Inspect `#print axioms` per declaration and check joint feasibility separately.
+- Card 27 retains two sufficient conditions and [the covering master theorem](https://github.com/GhostXia/GX-Math/blob/aa7bfe438c2306b303209de5e6019effa1007466/unified/NonErgodicCoveringGrandMaster.lean) retains five. One context at $N=14$ satisfies all five, establishing realizability. Independence and coverage of all even integers remain unproved.
+- Remove two kinds of unusable conditions. A violation of the proved mod-four factor rule is impossible. For $B\ne0$, the premise “no prime pair implies $B=0$” is already classically equivalent to existence of a pair.
+
+### 2. Projections and quantifiers on closed sets
+
+Factoring a finite integer computes Liouville's $\lambda(n)=(-1)^{\Omega(n)}$. The difficulty is estimating correlations. An odd quadratic Dirichlet character satisfies $\chi^2=1$ on units only, for example $\chi_4(2)=0$. Account for nonunits when using $(1\pm\chi)/2$ as indicators.
+
+In [Card 24](https://github.com/GhostXia/GX-Math/blob/aa7bfe438c2306b303209de5e6019effa1007466/unified/SiphonConfinementAndFreeQuarks.lean) an edge $p\to q$ means that $q$ is a prime divisor of $N-p$. Under the theorem's hypotheses every nonempty closed set meets the small primes. At $N=2200$, the complements of $C=\{3,13,1471\}$ are $13^3,3^7,3^6$. Thus $C$ is closed and contains a vertex above $\sqrt{2200}$.
+
+For $4\mid N$, $p\equiv1\bmod4$ and $N-p\ge3$, some prime factor of $N-p$ is $3\bmod4$. Reverse edges remain possible. At $N=128$, the closed set $\{3,5,7,11,13,23,29,41\}$ contains both $3\to5$ and $5\to3$ since $128-3=125$ and $128-5=123$.

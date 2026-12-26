@@ -22,7 +22,7 @@ flowchart TD
     A["阶段 I · 微缩实验场与高密算表\n小尺度精确计算 · 捕捉反常刚性与近解结构"]
     B["阶段 II · 朴素强攻与精确崩溃定位\n锁定死结位置：哪一项爆炸？哪一个对合对称锁死？"]
     C{"阶段 III · 对偶障碍审计\n构造零空间别名对 / Farkas 障碍"}
-    C1["输出：形式化阴性墓碑证书 (No-Go / Barrier)\n永久封存死路 · 零空间直接指明缺失的可观测量"]
+    C1["输出：反例证书\n注明定义域、观测与量词"]
     D["阶段 IV · 六大破缺与发生机制注入\n① 障碍实体化  ② 精确恒等式与双线性色散  ③ 变分松弛与参数升维\n④ 对偶翻转与跨域词典  ⑤ 权函数开关与非对称耦合  ⑥ 张量幂/高阶矩放大"]
     E["阶段 V · 公理化蒸馏与内核解耦 (海平面上升)\n纯代数无条件引擎 + 自动清分母整数证书 + 诚实条件接口"]
     F["阶段 VI · 跨专题大融合、双飞轮演化与螺旋迂回攻坚\n发散飞轮：大定理试万题逼普适 · 收敛螺旋：主目标碰壁 → 关联题养理 → 重撞析新缺口"]
@@ -32,7 +32,7 @@ flowchart TD
     B --> C
     C -- "存在精确别名对 (当前观测集不可破)" --> C1
     C1 -- "扩张可观测空间 / 注入跨阶跳跃算子" --> D
-    C -- "无原理障碍 (仅技术损耗)" --> D
+    C -- "当前测试未发现障碍，另验正下界" --> D
     D --> E
     E --> F
     F --> G
@@ -48,7 +48,7 @@ flowchart TD
 | **第一章** | **逆向发生学：真实发现顺序与演绎叙事的倒置** | 为什么按教科书顺序想不出新证明？前人真实的五步逆推闭环与三大伪路径是什么？ | [中文](chapters/01-reverse-epistemology.zh-CN.md) · [EN](chapters/01-reverse-epistemology.md) |
 | **第二章** | **创造新证明与新理论的六大核心发生机制** | 前人遇到死结时，具体用哪六种底层算子模板撬开僵局、无中生有造出新结构？ | [中文](chapters/02-six-generative-mechanisms.zh-CN.md) · [EN](chapters/02-six-generative-mechanisms.md) |
 | **第三章** | **历史破局解剖：五个经典死结如何催生新理论** | Kummer 理想数、Selberg–陈景润筛法、Vaughan 双线性、Maynard 变分筛、Weil–Deligne 迹公式是如何被“逼”出来的？ | [中文](chapters/03-historical-autopsies.zh-CN.md) · [EN](chapters/03-historical-autopsies.md) |
-| **第四章** | **AI × 机器核验时代的开创引擎与工程架构** | 如何把前人的手工灵感升级为“不可信探索沙盒 + 零公理形式化内核”的五大自动化发现闭环？真实形式化作战总结出哪些工程纪律？ | [中文](chapters/04-ai-formal-genesis-engine.zh-CN.md) · [EN](chapters/04-ai-formal-genesis-engine.md) |
+| **第四章** | **AI × 机器核验时代的开创引擎与工程架构** | 如何把前人的手工灵感升级为“不可信探索沙盒 + 形式化内核与公理报告”的五大自动化发现闭环？真实形式化作战总结出哪些工程纪律？ | [中文](chapters/04-ai-formal-genesis-engine.zh-CN.md) · [EN](chapters/04-ai-formal-genesis-engine.md) |
 | **第五章** | **实战攻坚手册：从零切入未解难题的标准作业闭环** | 面对一个全新猜想或理论瓶颈，第一步算什么、何时停手证障碍、按什么症状选破局机制、何时转入跨题普适化？ | [中文](chapters/05-operational-playbook.zh-CN.md) · [EN](chapters/05-operational-playbook.md) |
 | **第六章** | **理论大融合、双飞轮螺旋攻坚与真·大定理审计** | 如何把局部新工具熔炼为跨领域体系，经双飞轮逼出缺口，并严格区分“并行合取打包（Suite Bundle）”与“真正统一大定理（母定理推论化 / 端到端单链涌现）”？ | [中文](chapters/06-grand-unification-and-stress-testing.zh-CN.md) · [EN](chapters/06-grand-unification-and-stress-testing.md) |
 
@@ -72,7 +72,7 @@ flowchart TD
 本仓库提炼的方法论与 [`GX-Math`](https://github.com/GhostXia/GX-Math) 中的形式化研究主线互为表里：
 
 - **理论指导实践**：`GX-Genesis` 回答*“面对未解瓶颈，下一步该发明什么算子、构造什么反例、如何拆解接口、如何通过跨题压力测试锻造普适大定理”*；
-- **实践反哺理论**：在 [`GX-Math/parity-tools`](https://github.com/GhostXia/GX-Math/tree/main/parity-tools)（25 个零依赖纯 Lean 4.36.0 模块 + 多轮 CEGIS / 5 维 Maynard 瑞利商零公理证书编译器）与 [`GX-Math/unified`](https://github.com/GhostXia/GX-Math/tree/main/unified)（融合三大专题与 Mode-E1 奇偶螺旋攻坚的十卡、13 模块体系：动力可观测性、$Y=Z+G+L$ 双误差稳健、纯整数 Ramanujan 树—CRT 张量能量、卷积对偶、粗糙带状分离、反射能量与精确交叉项分解）的实战检验中，不断反哺升级本仓库的发生学闭环与反模式审计。
+- **配套实例。** [parity-tools](https://github.com/GhostXia/GX-Math/tree/main/parity-tools) 有 25 个 Lean 模块，包含 CEGIS 行等式和 Maynard 矩阵证书。[unified](https://github.com/GhostXia/GX-Math/tree/main/unified) 收录了算术可观测性与素数对判据。第六章对照形式前提、可行算例和反例，说明这些结果的适用范围。
 
 ## 仓库结构约定
 

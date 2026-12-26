@@ -54,17 +54,17 @@ Birthed **modern analytic sieve theory, Large Sieve operator duality, and Chen's
 ## Autopsy 3: Vinogradov $\to$ Vaughan (1977) $\to$ Heath-Brown (1982) — Reducing Prime Sums to Smooth Bilinear Kernels
 
 ### 1. Target Problem
-Bound minor-arc exponential sums over primes $\sum_{n \le X} \Lambda(n) e(\alpha n)$ unconditionally (the engine of Vinogradov's Three-Primes Theorem and Bombieri–Vinogradov).
+Estimate $\sum_{n\le X}\Lambda(n)e(\alpha n)$ on minor arcs. Related bilinear estimates also enter the study of primes in arithmetic progressions.
 
 ### 2. Naive Route & Exact Deadlock
-Without assuming GRH, contour integration collapses on minor arcs because potential zeros of $\zeta(s)$ near $\operatorname{Re}(s)=1$ cannot be ruled out. Summing $\Lambda(n) e(\alpha n)$ directly offers no smooth cancellation because $\Lambda(n)$ fluctuates erratically with full prime factorizations.
+Taking absolute values loses oscillation, and the irregular coefficients $\Lambda(n)$ prevent direct geometric summation.
 
 ### 3. Pivotal Strike (Mechanism II)
-Vinogradov originally pried prime sums apart with formidable combinatorial sieve machinery. In 1977, Vaughan exposed the pure algebraic core, replacing pages of combinatorics with a **4-term Dirichlet convolution identity**:
-$$\Lambda = \Lambda_{\le U} + \mu_{\le V} * \log * \zeta - \mu_{\le V} * \Lambda_{\le U} * \zeta - \underbrace{(\mu_{> V} * \Lambda_{> U}) * \zeta}_{\text{Pure Bilinear Type-II Term}}$$
+Write $*$ for Dirichlet convolution and $\zeta(n)=1$ for $n\ge1$. Using $\log=\Lambda * \zeta$ and $\mu * \zeta=\delta$, [Vaughan’s identity](https://github.com/GhostXia/GX-Math/blob/main/parity-tools/VaughanHeathBrown.lean#L117) reads
+$$\Lambda = \Lambda_{\le U} + \mu_{\le V} * \log - \mu_{\le V} * \Lambda_{\le U} * \zeta + (\mu_{>V} * \Lambda_{>U}) * \zeta.$$
 Heath-Brown (1982) generalized this to arbitrary order $k$ via $(\delta - \zeta * \mu_{\le U})^{*k} = 0$ for $n < (U+1)^k$.
-- Each of the first three terms contains a long smooth factor $\zeta(n)=1$ or $\log n$ (**Type-I**), summable directly as a geometric progression.
-- The final term carries two intractable truncated sequences $\alpha_m = \mu_{>V}(m)$ and $\beta_k = \Lambda_{>U}(k)$, but couples them multiplicatively as $m \cdot k = n$ (**Type-II**). One application of Cauchy–Schwarz reduces both mysterious arithmetic sequences to harmless $\ell^2$ norms, leaving a purely smooth geometric sum $\sum_m e\bigl(\alpha m(k_1 - k_2)\bigr)$ inside!
+- The first term has short support. The next two expose a $\log$ or constant factor for Type I summation, using partial summation for $\log$.
+- Group the last term as $\sum_{mk=n}\alpha_m\beta_k$ with $\alpha=\mu_{>V}$ and $\beta=\Lambda_{>U}*\zeta$. Cauchy–Schwarz in $m$ bounds one factor by $\sum_m|\alpha_m|^2$. The Gram sum still contains $\beta_{k_1}\overline{\beta_{k_2}}$ multiplying the geometric sums in $m$. Estimating this weighted sum is the Type II task.
 
 ### 4. Distilled Theory & Modern Echo
 Established the **Type-I / Type-II Bilinear Dispersion Paradigm**, reducing virtually any linear statistic over primes to verifying cancellation on smooth Type-I sums and bilinear Type-II Gram kernels.
@@ -77,22 +77,18 @@ Established the **Type-I / Type-II Bilinear Dispersion Paradigm**, reducing virt
 Prove bounded gaps between primes: $\liminf_{n\to\infty} (p_{n+1} - p_n) < \infty$.
 
 ### 2. Naive Route & Exact Deadlock
-In 2005, Goldston–Pintz–Yıldırım (GPY) applied Selberg weights to admissible $k$-tuples $(n+h_1, \dots, n+h_k)$, restricting $\lambda_d$ to a 1D function of the total divisor $d \mid \prod_{i=1}^k (n+h_i)$:
-$$\lambda_d = F\left(\frac{\log d}{\log R}\right)$$
-Detecting $\ge 2$ primes per tuple required the variational ratio $M(F)$ to satisfy $\theta \cdot M(F) > 2$, where $\theta = 1/2$ is the unconditional Bombieri–Vinogradov distribution level.
+For an admissible tuple $(h_1,\ldots,h_k)$, the GPY construction sums over divisors of the product $\prod_i(n+h_i)$. To force two primes one seeks a weighted mean prime count strictly greater than one. A bound approaching one from below cannot establish this.
 
-**Exact Deadlock**: GPY computed the **exact 1D variational supremum** $\sup_F M(F) = 4$ as $k \to \infty$. Substituting $\theta = 1/2$ yielded an agonizing razor-edge miss:
-$$\frac{1}{2} \times 4 = 2 \quad \text{(not strictly greater than } 2\text{—completely locked!)}$$
-For eight years, consensus held that pure sieve variation was exhausted unless one broke the analytic $\theta > 1/2$ barrier on smooth moduli (as Yitang Zhang heroically achieved in early 2013).
+For comparison throughout these chapters, use the normalization in [Maynard, Propositions 4.2–4.3](https://arxiv.org/pdf/1311.4600#page=5). The distribution level is $\theta$. The unconditional argument allows fixed $\theta<1/2$ arbitrarily close to $1/2$.
 
 ### 3. Pivotal Strike (Mechanism III)
 In late 2013, James Maynard (and independently Terence Tao) asked: **Why force $\lambda_d$ to depend only on the aggregate product $\log d$, discarding how $d = d_1 \cdots d_k$ distributes across each individual linear form $n + h_i$?**
 
-Lifting the 1D function $F(t)$ to a smooth symmetric function $F(t_1, \dots, t_k)$ on the $k$-dimensional simplex $\Delta_k$:
-$$w_n = \left(\sum_{d_i \mid n + h_i} \lambda_{d_1, \dots, d_k}\right)^2, \quad \lambda_{d_1, \dots, d_k} = \Biggl(\prod_{i=1}^k \mu(d_i)\Biggr) F\left(\frac{\log d_1}{\log R}, \dots, \frac{\log d_k}{\log R}\right)$$
-caused the Rayleigh quotient supremum to jump from the frozen ceiling $4$ to an unbounded growth law:
-$$\sup_{F : \Delta_k \to \mathbb{R}} M_k(F) \sim \log k \xrightarrow{k \to \infty} +\infty$$
-Not only did $\theta = 1/2$ effortlessly cross $> 2$ (proving bounded gaps without any $\theta > 1/2$ input), it crossed $> 2m$ for every $m \ge 1$, simultaneously proving **bounded clusters of $m$ consecutive primes**!
+The weights retain one divisor per coordinate,
+$$w_n=\left(\sum_{d_i\mid n+h_i\ \forall i}\lambda_{d_1,\dots,d_k}\right)^2.$$
+For admissible test functions on the simplex, let $I_k$ integrate $F^2$ and $J_k^{(i)}$ integrate the square of the $i$-th marginal. Maynard's criterion gives at least $\lceil\theta M_k/2\rceil$ primes for infinitely many translates, where
+$$M_k=\sup_{I_k(F)>0}\frac{\sum_{i=1}^k J_k^{(i)}(F)}{I_k(F)}.$$
+Thus $\theta M_k>2m$ suffices for $m+1$ primes. For two primes, $M_k>4$ suffices unconditionally by choosing $\theta$ close enough to $1/2$. Since $M_k$ grows without bound, each fixed $m$ admits an interval length depending on $m$. The GX-Math matrix example at $k=5$ checks a quotient above $2$ only.
 
 ### 4. Distilled Theory & Modern Echo
 Birthed the **Multidimensional Variational Sieve**—proving that an apparent "hard ceiling of a method" is often merely an artifact of confining variational weights to a 1D submanifold.

@@ -29,7 +29,7 @@ Across number theory, algebra, analysis, and geometry, breakthroughs that establ
 No non-trivial theory begins with axioms; it begins with **high-density concrete calculation**.
 - Euler and Gauss computed thousands of primes, partitions, and quadratic residues by hand; Ramanujan expanded high-order $q$-series coefficients across notebooks.
 - The goal of micro-scale computation is not merely to guess a statement, but to detect **anomalous rigidity**—quantities that naive random heuristics predict should fluctuate freely, yet lock stubbornly onto specific residue classes, signs, or submanifolds—and conversely to locate **near-misses** around conjectured impossibilities to measure how tight the true constraints really are.
-- **Combat Technique A · The Minimal Conspiracy Perturbation Test**: Before investing in a proof by contradiction (e.g., assuming an even integer admits zero Goldbach partitions $R(N)=0$ and back-chaining necessary conditions), explicitly construct the **minimal surgical deletion set** $\mathbb{P}'$ from actual primes and measure how much it perturbs classical global laws (AP distribution, $\Lambda * 1 = \log$, neighbor survival rates). Any back-chained condition whose empirical perturbation sits smaller than analytic error bars is eliminated in seconds—while structured oscillations in neighbor survival rates frequently reveal exact Euler-product selection rules.
+- **Probe A.** Delete primes to remove all representations of a selected even $N$ in a model. Compare changes in progression counts and neighboring representations with available error bounds. An effect below those bounds diagnoses the sensitivity of this test. It cannot exclude other estimates or identities.
 - **Combat Technique B · Anti-Goodhart Adversarial Blind Testing**: Every proposed statistic or invariant must be tested immediately at small scale against **mass-matched adversaries** (e.g., sifted semiprime / even-factor distributions) to strip away truncation artifacts and small-modulus congruence mirages before a single line of formal proof is attempted.
 
 ### Stage II: Naive Direct Attack & Exact Failure Localization
@@ -42,10 +42,8 @@ Apply the strongest standard tools currently available directly against the targ
 
 ### Stage III: Counterexample Synthesis & Barrier Formalization
 This stage separates problem-solvers from theory-builders. When direct attack hits a wall, pioneers **reverse polarity and actively construct a "pseudo-object" that satisfies every hypothesis used by the proof attempt while violating the desired conclusion**.
-- When this construction succeeds (such as Selberg constructing weight distributions obeying all linear-sieve congruence axioms while supported purely on integers with an even number of prime factors, or Farkas duality producing a strict separating hyperplane in a linear relaxation), it yields a formal **No-Go / Barrier Theorem**.
-- A barrier theorem is never a dead stop:
-  1. It immediately halts wasted effort spent grinding constants inside a mathematically doomed relaxation;
-  2. **The nullspace of the barrier (the Alias Pair) is an exact treasure map**: the primary specification for any new candidate tool is that it must separate the two halves of that alias pair.
+- A counterexample refutes the implication with the specified domain, observables and quantifiers. Check every assumption, including admissibility at the chosen scale.
+- For an alias pair, a new observable must distinguish its two members or a new domain restriction must exclude one. A finite failure alone cannot rule out success for all sufficiently large inputs.
 
 ### Stage IV: Symmetry-Breaking & Structural Deformation
 Targeting the exact nullspace exposed in Stage III, the pioneer injects a local structural deformation capable of piercing the barrier:
@@ -84,7 +82,7 @@ Inventing elaborate categorical vocabulary, heavy notation, or sweeping axioms b
 
 ### Anti-Pattern 2: Brute-Force Constant Grinding Inside a Dual Barrier
 Attempting to cross a threshold via finer partial summation or deeper inclusion-exclusion trees without checking whether the active observable set admits an exact alias pair or Farkas dual obstruction.
-- **Historical lesson**: Within pure linear congruence sieves, no amount of combinatorial refinement can ever produce a positive prime lower bound, because parity-flipped weight configurations project identically onto every linear modular observable. **Audit dual barriers before grinding constants.**
+- **Scope.** A feasible nonnegative distribution with zero target refutes a claimed strict lower bound for its exact constraints. New observables, stronger estimates and different asymptotic quantifiers require fresh tests.
 
 ### Anti-Pattern 3: Ad-Hoc Patch Accumulation Without Rising-Sea Distillation
 Writing bespoke, number-coupled tricks for Branch A, then nearly identical ad-hoc tricks for Branch B, content with manual case-by-case exhaustion without factoring out a shared algebraic engine.

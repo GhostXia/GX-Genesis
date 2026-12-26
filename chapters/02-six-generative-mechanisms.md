@@ -18,9 +18,9 @@ An attempt to prove uniqueness, injectivity, surjectivity, or exact recoverabili
 ### Pivotal Operator
 **Stop treating the failure as waste; reify the exact locus of failure—the kernel $\ker \Phi$, cokernel $\operatorname{coker} \Phi$, or quotient defect—as a first-class mathematical object, and classify its dimension and algebraic structure.**
 
-- **Arithmetic Observability Template**: Given a linear observable operator $\mathcal{O}: \mathbb{R}^N \to \mathbb{R}^m$ and a target functional $T(f)$, when does *every* possible decoder $D$ (even arbitrarily nonlinear) fail to recover the positivity of $T(f)$ on the nonnegative cone $f \ge 0$?
+- **Arithmetic observability.** Let $\mathcal O$ be linear and $T(f)=t^\top f$ with $t\ge0$. On the nonnegative cone, a decoder for the predicate $T(f)>0$ is impossible exactly when
   $$\exists f^+, f^- \ge 0 \quad \text{such that} \quad f^+ - f^- \in \ker \mathcal{O} \quad \text{and} \quad T(f^+) > 0,\; T(f^-) = 0$$
-  The difference $\delta = f^+ - f^- \in \ker \mathcal{O}$ is an **Exact Alias Vector**. Reifying $\ker \mathcal{O}$ via exact rational RREF immediately yields a zero-axiom unrecoverability theorem *and* provides a quantitative test $\Phi_{\text{new}}(f^+) \neq \Phi_{\text{new}}(f^-)$ to compute the minimal new divisor or nonlinear moment needed to break aliasing.
+  For recovery of the **value**, it suffices that $T(f^+)\ne T(f^-)$. Over rational data, exact elimination tests whether $t^\top$ is in the row span. A candidate new observable must distinguish this pair. Repeat the test after adding it, since other pairs may remain.
 - **Algebraic & Cohomological Template**:
   - Failure of unique factorization (UFD) $\Longrightarrow$ define the ideal class group $\mathrm{Cl}(\mathcal{O}_K) = \mathcal{I}_K / \mathcal{P}_K$. Proving $p \nmid h_K$ (or exhausting a finite set of representative branches across cosets of $\mathrm{Cl}(\mathcal{O}_K)$) immediately restores infinite descent across a finite branch tree.
   - Failure of local-to-global gluing $\Longrightarrow$ reify the obstruction as $H^1$ cohomology or the Tate–Shafarevich group $\amalg$, turning a qualitative gluing failure into finite abelian group arithmetic.
@@ -35,7 +35,7 @@ An attempt to prove uniqueness, injectivity, surjectivity, or exact recoverabili
 One must bound $\sum_{n \le X} w(n) f(n)$ for a violently oscillating single-variable arithmetic weight $w(n)$ (such as $\Lambda(n)$, $\mu(n)$, or a sifted indicator) over a sparse set or oscillatory phase; taking absolute values or applying single-variable approximations causes error terms to overwhelm the main term.
 
 ### Pivotal Operator
-**Retreat first into a pure commutative convolution ring and apply a 100% zero-loss algebraic identity to split $w(n)$ into smooth long single sums (Type-I) plus short two-variable convolutions (Type-II); then apply Linnik's dispersion method (Cauchy–Schwarz) to the Type-II sum, completely erasing the arithmetic mystery of the hardest coefficient sequence.**
+Use a convolution identity to isolate Type I sums and Type II bilinear sums. On Type II sums, Cauchy–Schwarz moves one sequence into a squared norm.
 
 1. **Exact Ring Decomposition Template (Vaughan / Heath-Brown)**:
    In a commutative Dirichlet convolution ring $(\mathcal{A}, +, *)$ with identity $\delta$, using $\mu * \zeta = \delta$ and a truncated approximation $\mu_{\le U}$, expand for any order $k \ge 1$:
@@ -44,7 +44,7 @@ One must bound $\sum_{n \le X} w(n) f(n)$ for a violently oscillating single-var
 2. **Bilinear Dispersion Template (Linnik / Cauchy–Schwarz)**:
    For a Type-II bilinear form $\mathcal{B}(\alpha, \beta) = \sum_{m \in M} \sum_{n \in N} \alpha_m \beta_n K(m, n)$, no matter how intractable $\alpha_m$ is (even encoding prime indicators), Cauchy–Schwarz factors $\alpha_m$ out into pure $\ell^2$ energy:
    $$\bigl|\mathcal{B}(\alpha, \beta)\bigr|^2 \le \left(\sum_{m \in M} |\alpha_m|^2\right) \sum_{n_1, n_2 \in N} \beta_{n_1}\overline{\beta_{n_2}} \underbrace{\sum_{m \in M} K(m, n_1)\overline{K(m, n_2)}}_{G(n_1, n_2)\text{: Gram inner product of smooth kernels}}$$
-   Splitting the right-hand side into **diagonal** ($n_1 = n_2$) and **off-diagonal** ($n_1 \neq n_2$) terms reduces an intractable prime problem to proving **orthogonality/cancellation of a purely smooth kernel $K(m,n)$ across $n_1 \neq n_2$**.
+   Split the Gram sum into diagonal and off-diagonal terms. Both still require control of the $\beta$ weights.
 
 ---
 
@@ -61,9 +61,9 @@ Hard combinatorial conditions (such as inclusion-exclusion indicator functions $
   $$\mathbf{1}_{\gcd(n,P)=1} \le \left(\sum_{d \mid \gcd(n,P)} \lambda_d\right)^2$$
   Expanding the square converts the main term into an explicit positive-definite quadratic form $\boldsymbol{\lambda}^\top Q \boldsymbol{\lambda}$. Minimizing analytically via Möbius diagonalization completely bypasses combinatorial sign explosion.
 - **Dimensional Lifting of Parameter Space (GPY $\to$ Maynard–Tao Template)**:
-  When a 1D variational weight $\lambda_d = F\left(\frac{\log d}{\log R}\right)$ hits an exact ceiling $\sup_F \frac{J(F)}{I(F)} \le 2$ just below the prime-detection threshold, **lift the coupling dimension of the variational domain**:
-  $$\lambda_{d_1, \dots, d_k} = F\left(\frac{\log d_1}{\log R}, \dots, \frac{\log d_k}{\log R}\right), \quad \operatorname{supp}(F) \subseteq \Delta_k = \left\{t \in \mathbb{R}_{\ge 0}^k : \sum_{i=1}^k t_i \le 1\right\}$$
-  Over the $k$-dimensional simplex $\Delta_k$, the maximum eigenvalue of the Rayleigh quotient diverges like $\frac{\log k}{2} \to \infty$—breaking the threshold via **pure variational degrees of freedom without strengthening the underlying prime distribution theorem**.
+  Keeping a separate divisor for each shift gives a test function on the simplex
+  $$\Delta_k=\{t\in\mathbb R_{\ge 0}^k:\ \sum_i t_i\le1\},\qquad M_k=\sup_{I_k(F)>0}\frac{\sum_i J_k^{(i)}(F)}{I_k(F)}.$$
+  In [Chapter 3](03-historical-autopsies.md), $M_k$ grows without bound. The prime count uses $\lceil\theta M_k/2\rceil$. With $\theta$ approaching $1/2$ from below, $M_k>4$ suffices for two primes.
 
 ---
 
@@ -78,8 +78,8 @@ In primal space, local constraints exhibit tangled global coupling, obscuring wh
 1. **Operator Adjoint & Schur–Gram Duality (Large Sieve Template)**:
    Proving $\sum_j |(Ta)_j|^2 \le \Delta \sum_n |a_n|^2$ for **all arbitrary sequences** $a_n$ directly is opaque; yet operator norm duality guarantees $\|T\|_{2\to 2}^2 = \|T T^*\|_{2\to 2}$. Flipping to $T T^*$ eliminates the unknown sequence $a_n$ entirely, leaving a clean row-sum bound (Schur's test) on the known Gram matrix of characters or exponential phases.
 2. **Convex Cone & Farkas Barrier Duality**:
-   Primal (*"Does there exist a nonnegative arithmetic distribution matching all observed moments while avoiding primes?"*) $\Longleftrightarrow$ Dual (*"Do there exist multipliers $y$ forming a pointwise majorant/minorant from the active observables?"*).
-   **A dual feasible solution compiles directly into a constructive positivity proof certificate; a primal feasible alias pair compiles directly into a No-Go barrier certificate. Zero gray zone exists between them.**
+   Fix a feasible finite system $Ax=b,\ x\ge0$ and $t\ge0$. Exactly one alternative holds by linear programming duality. Either some feasible $x$ has $t^\top x=0$, or a multiplier $y$ satisfies $A^\top y\le t$ and $b^\top y>0$.
+   In the latter case $t^\top x\ge y^\top Ax=b^\top y>0$ for every feasible $x$. This bound concerns one observation $b$. It leaves the question of exact recovery at other observations open.
 3. **Cross-Domain Geometric Dictionary ($\mathbb{Z} \leftrightarrow \mathbb{F}_q[T]$)**:
    The ring $\mathbb{Z}$ lacks derivatives, geometric deformations, and compact varieties. Over $\mathbb{F}_q[T]$, integers become polynomials, primes become irreducibles, and exponential sums become Frobenius traces $\operatorname{Tr}(\mathrm{Frob}, H^i_c)$ on $\ell$-adic sheaves. Pioneers regularly discover the true structural inequality first inside function-field cohomology (via Poincaré duality and weight filtrations) and then project that architecture back onto $\mathbb{Z}$.
 4. **Complex-Free Integer Spectral Duality**:
